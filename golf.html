@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>골프 매장 상담 앱 | 이호섭 포트폴리오</title>
+  <link rel="stylesheet" href="flow-work-preview.css">
+  <link rel="stylesheet" href="portfolio-v2.css">
+  <link rel="stylesheet" href="golf-v2.css">
+  <link rel="stylesheet" href="cases-v4.css">
+  <script defer src="golf-v2.js"></script>
+</head>
+<body class="store">
+  <header class="topbar">
+    <div class="frame">
+      <a class="brand" href="index.html#golf" aria-label="포트폴리오 목록으로">이호섭 <small>프로젝트 목록</small></a>
+      <nav aria-label="프로젝트 소개">
+        <a href="#intro" aria-current="location">골프 매장 상담 앱</a>
+        <a href="#work">개발 과정</a>
+        <a href="#demo">대본 변경</a>
+      </nav>
+      <a class="cta" href="#demo">직접 체험하기 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  <main>
+    <section id="intro" class="frame hero" aria-labelledby="headline">
+      <div class="award">매장 의뢰　/　태블릿 3대 설치</div>
+      <h1 id="headline">대본을 고치면 안내 음성도 바뀝니다</h1>
+      <p class="lead">골프 매장에서는 소개 문구가 바뀔 때마다 직접 수정해 바로 쓰고 싶어 했습니다.<br>PC에서 대본을 한 번 고치면 세 대의 태블릿이 새 문장과 음성을 함께 받도록 만들었습니다.</p>
+      <figure>
+        <div class="devices">
+          <button class="laptop" aria-label="PC 관리 화면 확대" aria-haspopup="dialog">
+            <img src="images/final/store-admin-script.png" width="2216" height="1416" alt="매장 직원이 소개 대본을 고치고 태블릿에서 보일 내용을 확인하는 PC 관리 화면">
+          </button>
+          <button class="tablet" aria-label="태블릿 상담 화면 확대" aria-haspopup="dialog">
+            <img src="images/final/store-tablet-scene.png" width="2560" height="1600" alt="직원이 입력한 안내 문장과 타석 배치를 함께 보여 주는 태블릿 상담 화면">
+          </button>
+        </div>
+        <figcaption>
+          <div class="links">
+            <button aria-haspopup="dialog">PC 관리 화면<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></button>
+            <button aria-haspopup="dialog">태블릿 상담 화면<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></button>
+          </div>
+          <p class="note">매장 이름과 로고를 가린 실제 앱 화면입니다.</p>
+        </figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>프로젝트</dt><dd>유료 의뢰 · 1인 개발</dd></div>
+        <div><dt>개발 기간</dt><dd>2026. 11 – 진행 중</dd></div>
+        <div><dt>내 역할</dt><dd>요구사항 정리, 기획, UI 디자인, AI 활용 개발, 설치와 유지보수</dd></div>
+      </dl>
+    </section>
+
+    <section id="work" class="frame build">
+      <div class="story intro cases">
+        <h2>매장에서 가장 자주 바꾸는 건 대본이었습니다</h2>
+        <p>매장 소개 대본과 요금표, 프로 정보는 수시로 바뀝니다. 직원이 개발자의 도움 없이 내용을 고치고, 여러 태블릿에 같은 내용을 반영할 수 있어야 했습니다. 관리자 웹과 태블릿 앱을 함께 설계해 매장에 설치했고, 설치한 뒤에도 현장에서 발견한 문제를 고치고 있습니다.</p>
+        <p class="role">요구사항 정리와 화면 설계, 콘텐츠 배포와 음성 생성 방식은 제가 정했습니다. 코드 구현과 오류 분석, 테스트는 AI 코딩 도구의 지원을 받았습니다.</p>
+
+        <span class="step">01 콘텐츠 배포</span>
+        <h3>같은 Wi-Fi에 있지 않아도 태블릿이 새 자료를 받도록</h3>
+        <p>처음에는 수정한 자료를 파일로 내보내 태블릿마다 옮겼습니다. 다음에는 매장 Wi-Fi로 직접 보내는 기능을 만들었지만, 관리자 PC와 태블릿이 같은 네트워크에 있어야 했고 초안도 한 PC의 브라우저에만 남았습니다. 그래서 초안과 게시본을 Cloudflare R2에 두고, 태블릿이 Workers를 거쳐 최신 게시본을 확인하는 구조로 바꿨습니다.</p>
+        <ol class="flow" aria-label="콘텐츠 배포 구조">
+          <li><b>관리자 웹</b><span>초안 저장, 음성 생성, 게시</span></li>
+          <li><b>Cloudflare Workers</b><span>요청 검증, 저장소 읽기와 쓰기</span></li>
+          <li><b>Cloudflare R2</b><span>초안, 게시본, 음성 파일</span></li>
+          <li class="many"><b>태블릿 3대</b><span>새 게시본 확인 후 내려받기</span></li>
+        </ol>
+        <h4>실시간 푸시 대신 주기적으로 확인한 이유</h4>
+        <table class="grid-table">
+          <thead><tr><th>방식</th><th>검토 내용</th></tr></thead>
+          <tbody>
+            <tr><th>FCM 푸시</th><td>Firebase 라이브러리가 필요했습니다. 당시 APK는 Gradle 없이 <code>javac</code>와 <code>d8</code>로 빌드하고 있었습니다.</td></tr>
+            <tr><th>WebSocket</th><td>Durable Objects를 쓰는 Worker를 따로 배포해야 했고, 이전에 Workers 직접 배포가 CLI 권한 문제로 실패한 적이 있었습니다.</td></tr>
+            <tr class="chosen"><th>주기적 확인 (선택)</th><td>기기가 세 대라 5분 확인은 무료 사용량 안으로 계산됐습니다. 상담 중에는 새 자료를 받아도 적용을 미루기 때문에 즉시 받는 이점도 작았습니다.</td></tr>
+          </tbody>
+        </table>
+        <p>1분 주기와 첫 화면으로 돌아올 때만 확인하는 방식도 비교했습니다. 저는 확인이 빠지는 경우가 없도록 5분 주기를 골랐습니다. 반영이 최대 5분 늦어질 수 있어 급할 때 쓰는 ‘지금 확인’ 버튼을 두었습니다.</p>
+        <ul class="points">
+          <li>앱을 켤 때, 켜져 있는 동안 5분마다, ‘지금 확인’을 누를 때 게시본을 확인합니다.</li>
+          <li>게시본의 SHA-256 값이 마지막으로 적용한 값과 다를 때만 내려받습니다.</li>
+          <li>상담 중에 받은 자료는 첫 화면으로 돌아올 때 적용합니다. 인터넷이 끊기면 마지막으로 정상 수신한 자료로 상담을 이어 갑니다.</li>
+          <li>매장 자료 게시와 앱(APK) 업데이트를 분리해, 자료를 고칠 때마다 앱을 다시 설치하지 않습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="demo" class="tint" aria-labelledby="question">
+      <div class="frame">
+        <h2 id="question">상담 중에 인터넷이 끊긴다면?</h2>
+        <p class="lead">2번은 상담 중이고, 3번은 상담 도중 인터넷이 끊겼습니다.<br>아래 대본을 게시한 뒤, 상담을 마치거나 인터넷을 다시 연결해 보세요.</p>
+        <form id="publish">
+          <label for="script">PC에서 소개 대본 수정</label>
+          <div><input id="script" value="오늘은 실내 연습장부터 안내해 드릴게요." maxlength="48" required autocomplete="off">
+          <button class="cta" type="submit">대본 게시</button></div>
+        </form>
+        <svg class="wire" viewBox="0 0 900 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M450 9V60 M141 60V40 Q141 30 151 30H749Q759 30 759 40V60"/>
+          <path class="signal" pathLength="1" d="M450 9V30H151Q141 30 141 40V60"/>
+          <path class="signal" pathLength="1" d="M450 9V30H749Q759 30 759 40V60"/>
+          <path class="signal" pathLength="1" d="M450 9V60"/>
+        </svg>
+        <div class="screens" id="screens"></div>
+        <p class="result" id="result" role="status"></p>
+        <p class="note">체험에서는 음성 생성과 5분 간격의 업데이트 확인을 생략하고 대본만 보여 줍니다. <button id="reset">처음 상태로</button></p>
+      </div>
+    </section>
+
+    <section id="work-2" class="frame build">
+      <div class="story intro cases">
+        <span class="step">02 안내 음성</span>
+        <h3>손님 앞에서 기다리던 음성 생성을 관리자 게시 단계로 옮겼습니다</h3>
+        <p>안내 음성은 ONNX Runtime Web으로 브라우저에서 실행하는 AI 음성 모델이 만듭니다. 처음에는 태블릿이 바뀐 문장을 처음 재생할 때 음성을 만들었습니다. 손님에게 설명하는 도중 장면마다 ‘음성 준비 중’으로 멈출 수 있었고, 만든 음성은 메모리에만 있어 앱을 다시 켜면 같은 생성을 반복했습니다.</p>
+        <p>같은 문장을 태블릿 세 대가 각각 만들 필요는 없었습니다. 저는 관리자 PC에서 게시하기 전에 남녀 음성을 모두 만들고 대본과 함께 보내기로 했습니다. 직원의 게시 시간은 늘어나지만 손님 앞에서 기다리는 일은 없어집니다.</p>
+        <table class="grid-table">
+          <thead><tr><th scope="col"><span class="visually-hidden">구분</span></th><th scope="col">이전</th><th scope="col">변경 후</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">생성 시점</th><td>태블릿에서 문장을 처음 재생할 때</td><td>관리자 PC에서 게시하기 전</td></tr>
+            <tr><th scope="row">생성 횟수</th><td>기기마다 같은 문장을 반복 생성</td><td>한 번 만든 파일을 세 대가 함께 사용</td></tr>
+            <tr><th scope="row">보관 위치</th><td>메모리, 앱을 다시 켜면 사라짐</td><td>태블릿의 앱 전용 저장소에 파일로 보관</td></tr>
+          </tbody>
+        </table>
+
+        <h4>바뀐 문장의 음성만 새로 만듭니다</h4>
+        <p>음성 모델과 성별, 문장을 묶은 값의 SHA-256을 파일 이름으로 씁니다. 서버에 같은 이름의 파일이 있으면 그대로 쓰고, 없을 때만 새로 만들어 올립니다. 대본의 한 문장만 고치면 그 문장의 남녀 음성 두 개만 생성합니다.</p>
+        <dl class="pipeline">
+          <div><dt>파일 이름</dt><dd><span>SHA-256(음성 모델 + 성별 + 문장)</span></dd></div>
+          <div><dt>서버에 있음</dt><dd><span>기존 파일 재사용</span></dd></div>
+          <div><dt>서버에 없음</dt><dd><span>관리자 PC에서 생성</span><i>→</i><span>업로드</span></dd></div>
+        </dl>
+        <div class="measure">
+          <table>
+            <caption>게시 시간 기록 · 관리자 PC에서 적용을 누른 뒤 게시가 끝날 때까지</caption>
+            <thead><tr><th>게시 조건</th><th>새로 만든 음성</th><th>소요 시간</th></tr></thead>
+            <tbody>
+              <tr><td>수정한 문장 4개 × 남녀 음성</td><td>8개</td><td>약 6분 41초</td></tr>
+              <tr><td>같은 내용을 다시 게시</td><td>0개, 기존 8개 재사용</td><td>약 8초</td></tr>
+            </tbody>
+          </table>
+          <small>2026. 12. 11 · v0.8.2 게시 기록. 두 작업은 새로 만든 음성 수가 달라 속도 향상률로 비교하지 않습니다. 태블릿의 재생 시간과도 구분합니다.</small>
+        </div>
+        <p>업데이트한 매장 태블릿에서 음성 생성을 기다리지 않고 안내가 재생되는 것을 직접 확인했습니다.</p>
+
+        <h4>대본과 음성이 어긋나지 않도록</h4>
+        <p>음성을 따로 받으면서 새로운 위험이 생겼습니다. 대본은 받았는데 일부 음성 파일을 받지 못하면 화면의 문장과 안내 음성이 달라집니다. 그래서 서버에 올리는 순서와 태블릿이 새 대본을 적용하는 조건을 나눠 정했습니다.</p>
+        <dl class="pipeline">
+          <div><dt>관리자 게시</dt><dd><span>음성 생성</span><i>→</i><span>음성 파일 업로드</span><i>→</i><span class="gate">음성 목록 검증</span><i>→</i><span>게시본 갱신</span></dd></div>
+          <div><dt>태블릿 적용</dt><dd><span>게시본 확인</span><i>→</i><span>대본과 음성 내려받기</span><i>→</i><span class="gate">크기와 SHA-256 확인</span><i>→</i><span>적용</span></dd></div>
+        </dl>
+        <p>음성 생성이나 업로드가 하나라도 실패하면 새 게시본을 올리지 않습니다. 서버는 목록에 적힌 파일이 실제로 올라가 있을 때만 음성 목록을 저장합니다. 태블릿은 필요한 파일을 모두 확인한 뒤에만 새 대본을 적용하고, 내려받는 도중 연결이 끊기면 기존 내용으로 상담을 이어 갑니다. 다음 확인 때는 이미 받은 파일을 건너뛰고 나머지만 받습니다.</p>
+        <p>음성 목록은 게시본과 다른 경로에 두었습니다. 게시본 형식이 그대로라 이전 버전 앱이 설치된 기기도 기존처럼 동작합니다.</p>
+
+        <span class="step">03 운영 중 오류</span>
+        <h3>혼자 편집하는데 ‘다른 PC가 먼저 저장했다’며 저장이 막혔습니다</h3>
+        <p>관리자 웹을 열 때마다 다른 PC에서 더 최근에 저장한 초안이 있다는 경고가 떴습니다. 초안을 서버에 저장하지 못하니 ‘적용’을 눌러도 게시까지 멈췄습니다. 다른 PC에서 편집한 사람은 없었습니다.</p>
+        <h4>덮어쓰기를 막는 장치가 같은 버전을 충돌로 판단했습니다</h4>
+        <p>관리자 웹은 여러 PC가 서로의 수정을 덮어쓰지 않도록 낙관적 동시성 제어를 씁니다. 초안을 읽을 때 받은 <code>ETag</code>를 저장할 때 <code>If-Match</code>로 보내고, R2는 값이 같을 때만 저장합니다. 값이 다르면 HTTP 412를 돌려주고, 화면은 이를 ‘다른 PC가 먼저 저장함’으로 안내합니다.</p>
+        <p>로컬 모의 서버에서는 재현되지 않았습니다. 배포 경로에서 같은 R2 객체를 압축해 받은 응답과 압축 없이 받은 응답의 헤더를 비교하자, Brotli로 압축한 응답에만 ETag 앞에 <code>W/</code>가 붙었습니다. 브라우저는 이 값을 그대로 <code>If-Match</code>에 넣었고, R2는 이를 다른 버전으로 보고 첫 저장부터 412를 돌려줬습니다. 당시 초안에는 요금표와 프로 사진이 들어 있어 응답이 약 1.4MB였습니다.</p>
+        <pre class="http"><em># 압축된 응답의 ETag를 그대로 다시 보낸 경우</em>
+GET  /api/draft   응답  ETag: <b>W/</b>"a1b2…"
+PUT  /api/draft   요청  If-Match: <b>W/</b>"a1b2…"
+R2   조건부 저장        "a1b2…" ≠ <b>W/</b>"a1b2…"  →  412</pre>
+        <small>헤더 값은 설명을 위한 예시입니다.</small>
+        <h4>검토한 해결 방법</h4>
+        <table class="grid-table">
+          <thead><tr><th>방법</th><th>판단</th></tr></thead>
+          <tbody>
+            <tr><th>충돌 검사 끄기</th><td>두 PC가 서로의 수정을 덮어쓰는 문제가 다시 생깁니다.</td></tr>
+            <tr><th>압축 막기</th><td><code>Cache-Control: no-transform</code>을 붙이면 1.4MB 초안을 매번 압축 없이 보내고, Cloudflare 설정에 따라 동작이 달라질 수 있습니다.</td></tr>
+            <tr><th>브라우저에서 <code>W/</code> 떼기</th><td>이미 열려 있던 이전 관리자 화면에서는 계속 실패합니다.</td></tr>
+            <tr class="chosen"><th>서버에서 <code>W/</code> 정리 (선택)</th><td>초안 저장 API 한 곳만 고치면 됩니다. 따옴표 안의 값은 R2의 ETag 그대로라 실제 버전 비교는 유지됩니다.</td></tr>
+          </tbody>
+        </table>
+        <p>초안 저장 요청(<code>PUT /api/draft</code>)에서만 <code>If-Match</code> 값 앞의 <code>W/</code>를 떼고 R2에 넘기도록 바꿨습니다. 같은 버전과 실제로 오래된 버전을 구분하는 회귀 테스트도 추가했습니다.</p>
+        <div class="measure">
+          <table>
+            <caption>수정과 함께 추가한 회귀 테스트</caption>
+            <thead><tr><th>저장 요청</th><th>기대 결과</th></tr></thead>
+            <tbody>
+              <tr><td>실제 버전은 같고 <code>W/</code> 표기만 다른 경우</td><td>저장 허용 · HTTP 200</td></tr>
+              <tr><td>다른 PC가 먼저 저장해 버전이 달라진 경우</td><td>저장 거부 · HTTP 412</td></tr>
+            </tbody>
+          </table>
+          <small>테스트의 기대 결과입니다. 운영 환경의 저장 성공률을 측정한 값이 아닙니다.</small>
+        </div>
+        <p class="role">이 오류의 재현과 원인 분석, 수정과 테스트는 AI 코딩 도구의 지원을 받았습니다.</p>
+
+        <div class="lesson">
+          <h3>프로젝트에서 배운 점</h3>
+          <p>개발 환경에서 잘 되던 기능이 배포 경로에서는 실패했습니다. CDN이 응답 헤더를 바꿀 수 있어, 로컬에서 재현되지 않는 문제는 실제 경로의 요청과 응답부터 확인해야 했습니다.</p>
+          <p>음성 생성 위치를 옮길 때는 대기 시간만이 아니라 대본과 음성이 어긋나지 않는지, 이전 버전 앱이 계속 동작하는지도 함께 따져야 했습니다. 인터넷이 끊기거나 파일을 다 받지 못해도 매장 상담이 이어지도록 설계하는 것이 중요하다는 것을 배웠습니다.</p>
+        </div>
+
+        <div class="notes">
+          <details>
+            <summary>같은 날 찾은 ‘적용이 안 된다’의 다른 원인</summary>
+            <p>버튼을 눌러도 새 자료가 올라오지 않는다는 보고에는 원인이 하나 더 있었습니다. 배포된 관리자 화면을 로컬 모의 서버에 연결해 매장에서 수정한 내용 일곱 건을 넣자, 높이가 768px인 화면에서 ‘음성 준비 2 / 28’ 진행 문구가 775px 지점으로 밀려 보이지 않았습니다. 음성은 계속 만들어지고 있었습니다. 진행 문구를 길이가 늘어나는 목록에서 빼내 ‘적용’ 버튼 바로 위로 옮기고, 문구가 다시 목록 안에 들어가지 않는지 검사하는 테스트를 추가했습니다.</p>
+          </details>
+          <details>
+            <summary>매장 피드백으로 관리자 화면을 정리한 과정</summary>
+            <p>매장에서 관리자 화면이 어렵다고 했습니다. 자동 저장이 되는데도 저장 버튼이 따로 있었고, PC·태블릿·키오스크에 적용하는 버튼도 각각 있었습니다. 저는 기존 기능을 재배치하기로 하고 자주 고치는 대본을 홈 바로 다음에 두었습니다. 초안은 자동 저장하고, 상단의 ‘적용하기’ 한 곳에서 바뀐 내용과 보낼 곳을 확인하게 했습니다.</p>
+          </details>
+          <details>
+            <summary>앱 자체를 업데이트할 때도 매장에 방문해야 할까요?</summary>
+            <p>자료 수정과 앱 업데이트를 분리했습니다. 새 APK가 올라오면 태블릿은 현재 버전보다 높은지 확인합니다. 데이터 요금이 부과되지 않는 연결에서 파일을 받은 뒤 크기와 SHA-256 값을 대조하고, 직원이 설치를 승인합니다. 확인 없이 설치하는 방식은 매장 기기를 초기화해야 해서 제외했습니다.</p>
+          </details>
+          <details>
+            <summary>관리자 편집기 리팩토링</summary>
+            <p>기능이 늘면서 편집기의 상태 관리와 클릭 처리가 복잡해졌습니다. AI 코딩 도구로 다음과 같이 정리했습니다.</p>
+            <ul>
+              <li>흩어진 변수 16개를 화면 상태와 실행 중인 작업으로 나눴습니다.</li>
+              <li>15단계로 이어진 <code>else if</code> 클릭 처리를 순서와 조건을 보존한 동작 목록으로 바꿨습니다.</li>
+              <li>복원, 초기화, 파일 가져오기에서 반복되던 음성 정지·데이터 변경·화면 갱신·저장 절차를 <code>commitReplacement()</code> 한 함수로 묶었습니다.</li>
+              <li>리팩토링 전에 초기화와 복원 동작을 확인하는 테스트 두 개를 먼저 추가했습니다.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>남성 음성은 어떻게 골랐나요?</summary>
+            <p>실제 매장 대본을 읽은 샘플 일곱 개를 들어 보고 두 목소리를 섞은 안을 골랐습니다. 속도와 비율을 바꾼 여섯 가지를 더 비교해 3 대 7 조합을 선택했습니다.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <div><strong>사용 기술</strong> JavaScript, Android (Java), Cloudflare Pages, Workers, R2, ONNX Runtime Web</div>
+    <a href="index.html#golf">프로젝트 목록</a>
+    <a href="#intro">처음으로 ↑</a>
+  </footer>
+  <dialog aria-labelledby="caption">
+    <div class="viewer-bar"><b id="caption"></b><button type="button" class="swap"></button><button type="button" class="close" autofocus>닫기</button></div>
+    <img alt="">
+  </dialog>
+</body>
+</html>

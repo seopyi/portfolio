@@ -1,763 +1,224 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>이호섭 | 풀스택 개발자 포트폴리오</title>
-  <meta name="author" content="이호섭">
-  <meta name="description" content="골프 매장 상담 앱, Flow-Work, 먹어도돼, ARIA에서 맡은 개발과 설계 사례">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <style>@page { size: A4; margin: 0; }
-:root {
-  --ink: #161a20;
-  --slate: #46505c;
-  --secondary: #606975;
-  --paper: #fff;
-  --accent: #d7420b;
-  --signal: #ff561b;
-  --rule: #d9dee2;
-  --mist: #f2f4f6;
-  --side: 16mm;
-  --sans: 'Pretendard Variable', 'Portfolio KR', Pretendard, 'Malgun Gothic', sans-serif;
-}
-* { box-sizing: border-box; }
-html {
-  background: #e9ebee;
-  color: var(--ink);
-  font: 440 14.6px/1.6 var(--sans);
-  letter-spacing: -.022em;
-  word-break: keep-all;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-body, h1, h2, h3, h4, p, dl, dd, figure, ol { margin: 0; }
-main { margin: auto; width: 210mm; }
-.page {
-  position: relative;
-  width: 210mm;
-  height: 297mm;
-  background: var(--paper);
-  padding: 13mm var(--side) 22mm;
-  break-after: page;
-}
-.page:last-child { break-after: auto; }
-img { display: block; width: 100%; }
-a { text-decoration: none; color: inherit; }
-b, strong { font-weight: 720; }
-button { background: none; padding: 0; border: 0; color: inherit; font: inherit; cursor: pointer; letter-spacing: inherit; }
-button:focus-visible, a:focus-visible { outline: 3px solid #3365c6; outline-offset: 4px; }
-button.zoom { display: block; cursor: zoom-in; width: 100%; }
-.mark {
-  width: 11px;
-  height: 11px;
-  display: inline-block;
-  background: var(--signal);
-}
-.running, .cover-head, footer, .index-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.running, .cover-head {
-  padding-bottom: 15px;
-  border-bottom: 1.4px solid var(--ink);
-  line-height: 1.2;
-}
-.running h2, .cover-head strong {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 19px;
-  font-weight: 790;
-  letter-spacing: -.034em;
-}
-.running h2 small { font-size: 14px; color: var(--secondary); font-weight: 560; letter-spacing: -.016em; }
-.running div, .cover-head time { font-size: 13px; font-weight: 620; }
-.running div span { margin-left: 18px; padding-left: 18px; border-left: 1px solid #cbd0d6; color: var(--secondary); font-weight: 510; }
-h3 {
-  margin: 33px 0 15px -2px;
-  font-size: 37px;
-  line-height: 1.19;
-  font-weight: 790;
-  letter-spacing: -.049em;
-}
-.lead {
-  color: #353d46;
-  font-size: 15.8px;
-  font-weight: 470;
-  line-height: 1.64;
-}
-h4 { font-size: 20px; font-weight: 750; line-height: 1.38; letter-spacing: -.035em; }
-h4 + p { margin-top: 8px; color: var(--slate); }
-figcaption { font-size: 12.3px; color: var(--secondary); margin-top: 11px; }
-figcaption b { color: var(--ink); margin-right: 9px; }
-footer {
-  position: absolute;
-  bottom: 10.6mm;
-  left: var(--side);
-  right: var(--side);
-  font-size: 12px;
-  color: var(--secondary);
-  line-height: 1.2;
-  font-weight: 550;
-}
-footer i, .source i { color: #a4aab1; font-weight: 430; margin: 0 6px; font-style: normal; }
-.folio { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 650; }
-.stack {
-  position: absolute;
-  bottom: 22mm;
-  left: var(--side);
-  right: var(--side);
-  border-top: 1px solid var(--rule);
-  padding-top: 13px;
-  font-size: 13.1px;
-  color: var(--slate);
-  font-weight: 480;
-}
-.stack b { padding-right: 16px; color: var(--ink); }
-
-/* 표지 */
-.cover-head { border: 0; }
-.cover-head strong { font-size: 23px; font-weight: 800; }
-.cover-head .mark { height: 13px; width: 13px; }
-.cover-head time { letter-spacing: .035em; font-size: 14px; }
-.identity { padding: 49px 0 41px; }
-.identity h1 { font-size: 87px; line-height: 1; font-weight: 830; margin-left: -5px; letter-spacing: -.067em; }
-.identity .role { margin-top: 13px; line-height: 1.3; font-size: 23px; letter-spacing: -.04em; font-weight: 650; }
-.intro { margin-top: 32px; font-size: 17.2px; line-height: 1.5; font-weight: 630; letter-spacing: -.026em; }
-.method { margin-top: 14px; color: var(--slate); font-size: 15.2px; line-height: 1.57; }
-.devices { position: absolute; right: var(--side); top: 140px; width: 316px; height: 318px; }
-.devices img { position: absolute; border-radius: 5px; }
-.devices .pc { width: 286px; right: 0; top: 0; box-shadow: 0 0 0 1px #d3d9e0, 0 12px 26px #1a243320; }
-.devices .tab { width: 222px; left: 0; top: 142px; box-shadow: 0 0 0 1px #34312c, 0 14px 30px #0b0e1447; }
-.devices figcaption { position: absolute; right: 0; bottom: 0; margin: 0; font-size: 11.6px; text-align: right; line-height: 1.45; }
-.profile {
-  border-top: 1.5px solid var(--ink);
-  padding: 20px 0;
-  border-bottom: 1px solid var(--rule);
-  display: grid;
-  grid-template-columns: 43% 57%;
-  font-weight: 555;
-  font-size: 13.9px;
-}
-.profile dl div { display: flex; align-items: baseline; line-height: 1.42; }
-.profile dl div + div { margin-top: 9px; }
-.profile dt { color: var(--secondary); width: 58px; flex: none; font-size: 12.4px; font-weight: 570; }
-.profile dl:nth-child(2) dt { width: 44px; }
-.profile .skills { grid-column: 1 / -1; margin-top: 9px; }
-.profile dd span { color: var(--secondary); font-weight: 460; margin-left: 6px; font-size: 12.2px; }
-.index { margin-top: 39px; }
-.index-head { align-items: baseline; padding-bottom: 13px; border-bottom: 1.5px solid var(--ink); }
-.index-head h2 { font-size: 21px; line-height: 1.25; font-weight: 775; letter-spacing: -.036em; }
-.index-head span { font-size: 12.4px; color: var(--secondary); font-weight: 520; }
-.index a {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 1fr 153px 78px;
-  border-bottom: 1px solid var(--rule);
-  min-height: 85px;
-}
-.index b { display: block; font-size: 19.6px; font-weight: 760; line-height: 1.24; letter-spacing: -.028em; }
-.index b small { font-size: 14px; font-weight: 530; color: var(--secondary); margin-left: 4px; letter-spacing: -.01em; }
-.index p { color: var(--slate); font-size: 13.2px; margin-top: 5px; line-height: 1.35; }
-.index a > span { color: var(--slate); text-align: right; font-size: 12.8px; font-weight: 510; }
-.index strong { color: var(--accent); text-align: right; font-size: 19px; font-weight: 750; font-variant-numeric: tabular-nums; }
-
-/* 상담 앱 */
-.screens {
-  margin-top: 22px;
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 22px;
-  align-items: start;
-  padding: 18px 22px 16px;
-  background: #ecf0f5;
-}
-.screens img { border-radius: 4px; box-shadow: 0 3px 13px #1b2d461a; }
-.screens figcaption { margin-top: 10px; line-height: 1.5; }
-.screens figcaption b { font-size: 12.8px; }
-.screens .masked { margin-top: 14px; padding-top: 11px; border-top: 1px solid #d0d7df; color: var(--secondary); font-size: 11.8px; line-height: 1.5; }
-.delivery { margin-top: 28px; }
-.route {
-  list-style: none;
-  margin-top: 25px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-.route li { padding: 18px 25px 0 0; position: relative; }
-.route li::after {
-  content: '';
-  display: block;
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 2px;
-  background: #d6dade;
-}
-.route li:last-child::after { background: var(--signal); }
-.route li::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  top: -4.5px;
-  height: 11px;
-  width: 11px;
-  background: #929aa4;
-  border-radius: 100%;
-}
-.route li:last-child::before { background: var(--signal); }
-.route li:last-child { padding-right: 2px; }
-.route li:last-child b { color: var(--accent); }
-.route b { font-size: 16.3px; letter-spacing: -.026em; }
-.route p { margin-top: 5px; color: var(--slate); font-size: 14px; line-height: 1.55; }
-.store .route { margin-top: 25px; }
-.note-block { margin-top: 43px; padding: 26px 27px; color: white; background: var(--ink); }
-.store .note-block { margin-top: 26px; padding: 20px 27px; }
-.note-block h4 { color: white; font-size: 18.5px; }
-.note-block p { color: #e0e3e9; font-size: 14.5px; }
-
-/* 문서 드래그 */
-.desktop-shot { margin-top: 32px; }
-.desktop-shot .zoom {
-  padding: 18px 22px;
-  overflow: hidden;
-  background: #ecf0f5;
-}
-.desktop-shot img { height: 258px; object-fit: cover; object-position: center top; box-shadow: 0 3px 13px #1b2d461a; }
-.analysis, .operations { margin-top: 37px; display: grid; grid-template-columns: 1fr 1fr; gap: 31px; }
-.analysis h4, .operations h4 { font-size: 18px; }
-.analysis p, .operations p { line-height: 1.61; font-size: 14.4px; }
-code { font: 600 .93em Consolas, monospace; color: #ad390f; }
-.verification { display: grid; grid-template-columns: 1fr 1.23fr .55fr; background: var(--ink); color: white; padding: 23px 24px; margin-top: 34px; }
-.verification b, .verification span { display: block; }
-.verification b { font-size: 12.5px; color: #ffab87; font-weight: 590; }
-.verification span { font-size: 17px; font-weight: 660; letter-spacing: -.02em; margin-top: 4px; }
-.verification div + div { border-left: 1px solid #45494f; padding-left: 23px; }
-
-/* 동시 수정 */
-.concurrent { background: var(--mist); margin: 32px 0 33px; padding: 23px 27px 18px; }
-.concurrent-head { display: flex; justify-content: space-between; align-items: baseline; }
-.concurrent-head b { font-size: 15px; }
-.concurrent-head span { color: var(--secondary); font-size: 12px; }
-.lanes { display: grid; align-items: center; grid-template-columns: 88px 1fr; gap: 15px 4px; margin-top: 21px; }
-.lane-label { font-size: 14.2px; font-weight: 620; }
-.lane { position: relative; display: flex; align-items: center; justify-content: space-between; height: 35px; font-size: 13.4px; }
-.lane.first { margin-right: 31%; }
-.lane.second { margin-left: 17%; }
-.lane::before { content: ''; position: absolute; width: 100%; border-top: 1.6px solid #6b7681; }
-.lane span, .lane strong { position: relative; text-align: center; width: 103px; padding: 6px 10px; background: white; border: 1px solid #ccd2d9; font-weight: 610; }
-.lane strong { background: var(--ink); border-color: var(--ink); color: white; }
-.second strong { background: #cd3e0b; border-color: #cd3e0b; }
-.concurrent figcaption { margin-top: 15px; }
-.source { color: var(--secondary); font-size: 13px; margin-top: 11px; font-weight: 510; }
-.evidence { margin-top: 32px; }
-table { border-collapse: collapse; table-layout: fixed; width: 100%; margin-top: 12px; font-size: 14px; text-align: left; }
-thead th { border-top: 1.5px solid var(--ink); font-size: 12.3px; color: var(--secondary); font-weight: 590; padding: 8px 0; }
-thead th:first-child { width: 18%; }
-thead th:last-child { width: 24%; }
-th, td { border-bottom: 1px solid var(--rule); }
-tbody th, td { padding: 15px 17px 15px 0; vertical-align: top; line-height: 1.55; }
-tbody th { font-weight: 690; font-size: 14.7px; }
-tbody th small { display: block; color: var(--secondary); font-weight: 535; font-size: 12.5px; margin-top: 1px; }
-tbody td:last-child { font-size: 13.2px; padding-right: 0; color: var(--slate); }
-
-/* 먹어도돼 */
-.phones {
-  margin: 25px 0 26px;
-  display: grid;
-  grid-template-columns: 175px 175px 1fr;
-  gap: 23px;
-  align-items: center;
-  background: #f7f3ed;
-  padding: 25px 26px;
-}
-.phones img { border: 1px solid #d6cdbd; border-radius: 13px; box-shadow: 0 4px 14px #493a2321; }
-.steps { padding-left: 7px; }
-.steps > div + div { margin-top: 20px; padding-top: 19px; border-top: 1px solid #d9d3ca; }
-.steps h4 { font-size: 16.8px; }
-.steps p { margin-top: 5px; font-size: 14.2px; line-height: 1.55; }
-.steps p b { color: #b6370d; }
-.menu-detail { display: grid; grid-template-columns: 1fr 400px; gap: 30px; align-items: center; }
-.menu-detail p { font-size: 14.4px; }
-.menu-detail .menu { position: relative; height: 201px; overflow: hidden; border: 1px solid var(--rule); }
-.menu img { position: absolute; width: 975px; left: -535px; top: -233px; }
-
-/* AWS 배포 */
-.architecture {
-  display: grid;
-  grid-template-columns: 1.22fr 1fr;
-  margin: 30px 0 36px;
-  padding: 27px 30px;
-  background: var(--ink);
-  color: white;
-  align-items: center;
-}
-.old, .new { grid-column: 1; }
-.old { border-bottom: 1px solid #42464d; margin-right: 30px; padding-bottom: 15px; }
-.new { padding-top: 15px; }
-.architecture b { font-size: 12.5px; font-weight: 575; color: #bdc4cb; }
-.architecture .new b { color: #ff9b70; }
-.architecture p { font-size: 18px; font-weight: 655; line-height: 1.45; }
-.architecture small { font-size: 13px; color: #c8ced6; }
-.estimate { grid-column: 2; grid-row: 1 / span 2; height: 100%; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid #42464d; padding-left: 37px; }
-.estimate strong { font-size: 53px; font-weight: 730; line-height: 1.13; letter-spacing: -.05em; }
-.estimate strong span { font-size: 24px; font-weight: 630; margin-left: 6px; }
-.estimate p { margin-top: 10px; font-size: 14px; font-weight: 550; color: #ffab87; }
-.recovery .route { margin-top: 30px; }
-.operations { padding-top: 24px; border-top: 1px solid var(--rule); margin-top: 32px; }
-
-/* ARIA */
-.voice {
-  margin: 28px 0 31px;
-  padding: 26px;
-  display: grid;
-  grid-template-columns: 1fr 172px 172px;
-  gap: 20px;
-  align-items: center;
-  background: #173537;
-  color: #fff;
-}
-.voice img { border: 1px solid #526366; border-radius: 20px; box-shadow: 0 8px 14px #0514154a; }
-.story { padding-right: 8px; }
-.story h4 { color: #fff; font-size: 23px; line-height: 1.3; margin-bottom: 19px; }
-.story p { color: #dfeaea; margin-top: 12px; font-size: 14.4px; }
-.story .shot-note { margin-top: 24px; color: #9db4b5; font-size: 12px; }
-.receipt dl { margin-top: 15px; border-top: 1.5px solid var(--ink); }
-.receipt dl div { display: grid; grid-template-columns: 39% 61%; padding: 13px 0; line-height: 1.5; font-size: 14.2px; }
-.receipt dt { font-weight: 680; }
-.receipt dd { color: var(--slate); }
-.receipt dl div + div { border-top: 1px solid var(--rule); }
-
-/* 문서 탐색과 원본 보기 */
-.navigator, dialog { display: none; }
-@media screen {
-  .page { margin: 26px auto; box-shadow: 0 3px 18px #1c283415; scroll-margin-top: 20px; }
-  a:hover, .index a:hover b, .navigator button:hover { color: var(--accent); }
-  dialog[open] { display: block; position: fixed; border: 0; padding: 0; max-width: 96vw; max-height: 98vh; background: transparent; overflow: visible; cursor: zoom-out; }
-  dialog::backdrop { background: rgb(12 13 17 / 90%); }
-  dialog img { max-width: 94vw; width: auto; max-height: 87vh; margin: auto; }
-  dialog button { display: block; margin: 0 0 8px auto; padding: 5px 10px; color: white; }
-  html:has(dialog[open]) { overflow: hidden; }
-}
-@media screen and (min-width: 1170px) {
-  .navigator { position: fixed; top: 76px; right: calc(50% + 105mm + 22px); display: grid; text-align: left; width: 142px; font-size: 13.5px; color: #515c67; }
-  .navigator a { padding: 8px 2px 8px 15px; border-left: 2px solid #d0d5da; }
-  .navigator [aria-current] { border-color: var(--signal); color: var(--ink); font-weight: 720; }
-  .navigator button { font-size: 12.5px; text-align: left; padding: 21px 0 8px 16px; }
-}
-@media print {
-  html { background: white; }
-  dialog[open] { display: none; }
-}
-</style>
-  <style>/* Embedded subset of Pretendard Variable 1.3.9, renamed for this portfolio.
-Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
-with Reserved Font Name Pretendard.
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
-*/
-@font-face {
-    font-family: 'Portfolio KR';
-    font-weight: 45 920;
-    font-style: normal;
-    font-display: swap;
-    src: url('fonts/portfolio-kr-subset.woff2') format('woff2');
-}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이호섭 | 신입 풀스택 개발자 포트폴리오</title>
+  <meta name="description" content="접객 현장과 팀 프로젝트에서 쓰는 도구를 만들었습니다. 골프 매장 상담 앱과 Flow-Work의 작동 화면, 담당 역할과 개발 과정을 소개합니다.">
+  <link rel="stylesheet" href="flow-work-preview.css">
+  <link rel="stylesheet" href="portfolio-v2.css">
+  <link rel="stylesheet" href="cases-v4.css">
+  <style>
+    .deck .hello { padding-block:clamp(40px,6vh,70px) clamp(40px,6vh,68px) }
+    .deck .hello h1 { font-size:clamp(40px,4.4vw,55px);letter-spacing:-.052em }
+    .deck .hello p { max-width:940px; font-size:clamp(17px,1.42vw,19px); line-height:1.74; text-wrap:pretty }
+    .deck .hello p+p { margin-top:14px }
+    @media (min-width: 990px) { .deck .hello p span { display:block } }
+    .deck .hello strong { color:var(--ink); font-weight:690 }
+  </style>
 </head>
-<body>
-  <nav aria-label="프로젝트 바로가기" class="navigator">
-    <a href="#index">목차</a>
-    <a href="#store">골프 매장 상담 앱</a>
-    <a href="#flow">Flow-Work</a>
-    <a href="#eatsafe" data-site-only>먹어도돼</a>
-    <a href="#aria">ARIA</a>
-    <button type="button" id="print">인쇄 / PDF 저장</button>
-  </nav>
-  <main>
-    <section class="page cover" id="index" aria-labelledby="who">
-      <header class="cover-head">
-        <strong><i class="mark" aria-hidden="true"></i>Portfolio</strong>
-        <time datetime="2026-12">2026. 12</time>
-      </header>
-      <div class="identity">
-        <figure class="devices">
-          <img class="pc" src="images/final/store-admin-script.png" alt="골프 매장 상담 앱의 PC 관리 화면">
-          <img class="tab" src="images/final/store-tablet-scene.png" alt="골프 매장 상담 앱의 태블릿 상담 화면">
-          <figcaption>골프 매장 상담 앱<br>PC 관리 화면과 태블릿 상담 화면</figcaption>
-        </figure>
-        <h1 id="who">이호섭</h1>
-        <p class="role">신입 풀스택 개발자</p>
-        <p class="intro">골프 매장 직원이 요금표를 한 번만 고치면<br>태블릿 세 대에 반영되는 앱을 만들었습니다.</p>
-        <p class="method">누가 어떻게 쓸지 생각하며 기능을 정합니다.<br>AI 코딩 도구로 구현하고, 직접 써 보면서<br>데이터가 의도대로 처리되는지 확인합니다.</p>
-      </div>
-      <div class="profile">
-        <dl>
-          <div><dt>이메일</dt><dd><a href="mailto:lmusiclz433@gmail.com">lmusiclz433@gmail.com</a></dd></div>
-          <div><dt>GitHub</dt><dd><a href="https://github.com/seopyi">github.com/seopyi</a></dd></div>
-        </dl>
-        <dl>
-          <div><dt>학력</dt><dd>부천대학교 컴퓨터소프트웨어학과 <span>2027. 02 졸업 예정</span></dd></div>
-          <div><dt>수상</dt><dd>졸업작품 발표회 최우수상 <span>2026. 11</span></dd></div>
-        </dl>
-        <dl class="skills">
-          <div><dt>사용 기술</dt><dd>TypeScript, React, Next.js, NestJS, PostgreSQL, Python, Docker, AWS</dd></div>
-        </dl>
-      </div>
-      <nav class="index" aria-label="프로젝트 목차">
-        <div class="index-head"><h2>프로젝트</h2><span>수록 페이지</span></div>
-        <a href="#store">
-          <div><b>골프 매장 상담 앱</b><p>직원이 수정한 안내 자료를 태블릿 세 대에 배포하는 방법</p></div>
-          <span>유료 의뢰 · 1인 개발</span><strong>02</strong>
-        </a>
-        <a href="#flow">
-          <div><b>Flow-Work</b><p>워크스페이스와 프로젝트 화면을 하나로 맞추고 동시 저장 충돌을 막은 방법</p></div>
-          <span>졸업작품 · 3인 팀</span><strong>03–04</strong>
-        </a>
-        <a href="#eatsafe" data-site-only>
-          <div><b>먹어도돼 <small>EatSafe Korea</small></b><p>메뉴판에서 알레르기 정보를 확인하는 과정과 AWS 배포 설계</p></div>
-          <span>4인 팀 · 팀장</span><strong>05–06</strong>
-        </a>
-        <a href="#aria">
-          <div><b>ARIA</b><p>음성 비서에 같은 요청이 다시 와도 일정을 한 번만 저장하는 방법</p></div>
-          <span>개인 프로젝트</span><strong>07</strong>
-        </a>
+<body class="deck" id="start">
+  <header class="topbar">
+    <div class="frame">
+      <a href="#start" class="brand">이호섭 <small>신입 풀스택 개발자</small></a>
+      <nav aria-label="포트폴리오">
+        <a href="#projects">대표 프로젝트</a>
+        <a href="#others">추가 프로젝트</a>
+        <a href="#contact">연락처</a>
       </nav>
-      <footer><span>이호섭</span><span class="folio">01 <i>/</i> 07</span></footer>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="hello">
+      <h1>신입 풀스택 개발자 이호섭<span>.</span></h1>
+      <p>골프 매장의 의뢰로 <strong>관리자 웹과 태블릿 상담 앱</strong>을 기획·디자인부터 개발, 설치까지 진행했습니다. <span>3인 팀 졸업작품으로는 AI 기반 협업 플랫폼 <strong>Flow-Work</strong>를 개발해 <strong>최우수상</strong>을 받았습니다.</span></p>
+      <p>AI 도구를 활용해 아이디어를 빠르게 구현하고, <span>매장 직원과 팀원이 써 보며 들려준 의견을 바탕으로 화면과 기능을 다듬습니다.</span></p>
     </section>
-
-    <section class="page store" id="store" data-project="store" aria-labelledby="store-title">
-      <header class="running">
-        <h2><i class="mark" aria-hidden="true"></i>골프 매장 상담 앱</h2>
-        <div>유료 의뢰 · 1인 개발 <span>2026. 11 – 진행 중</span></div>
-      </header>
-      <h3 id="store-title">태블릿 세 대의 요금표를<br>한 번에 바꾸는 방법</h3>
-      <p class="lead">골프 매장 직원이 고객에게 시설과 요금을 안내할 때 쓰는 앱을 만들어 태블릿 세 대에 설치했습니다.<br>직원이 안내 대본과 프로 소개, 요금표를 직접 고칠 수 있도록 PC용 관리 화면도 만들었습니다.</p>
-      <div class="screens">
-        <figure>
-          <button class="zoom" type="button" aria-label="PC 관리 화면 확대"><img src="images/final/store-admin-script.png" alt="소개 대본을 장면별로 고치고 태블릿 미리보기를 확인하는 PC 관리 화면"></button>
-          <figcaption><b>PC 관리 화면</b>직원이 안내 문장을 고치고 ‘적용하기’를 누릅니다.</figcaption>
-        </figure>
-        <figure>
-          <button class="zoom" type="button" aria-label="태블릿 상담 화면 확대"><img src="images/final/store-tablet-scene.png" alt="타석 그림과 안내 문장이 나오는 태블릿 상담 화면"></button>
-          <figcaption><b>태블릿 상담 화면</b>같은 문장이 손님 앞 화면에 나옵니다.</figcaption>
-          <p class="masked">실제 앱 화면이며, 매장 이름과 로고는 가렸습니다.</p>
-        </figure>
+    <section id="projects" aria-labelledby="featured">
+      <h2 id="featured">대표 프로젝트</h2>
+      <div class="projects">
+        <article id="golf">
+          <a class="project-picture shop-frame" href="golf.html" aria-label="골프 매장 상담 앱 상세 소개">
+            <div class="devices">
+          <span class="laptop">
+            <img src="images/final/store-admin-script.png" width="2216" height="1416" alt="매장 직원이 소개 대본을 고치고 태블릿에서 보일 내용을 확인하는 PC 관리 화면">
+          </span>
+          <span class="tablet">
+            <img src="images/final/store-tablet-scene.png" width="2560" height="1600" alt="직원이 입력한 안내 문장과 타석 배치를 함께 보여 주는 태블릿 상담 화면">
+          </span>
+        </div>
+          </a>
+          <div class="tagline">유료 의뢰 · 1인 개발 <span>2026. 11 – 진행 중</span></div>
+          <h3><a href="golf.html">골프 매장 상담 앱</a></h3>
+          <p>PC에서 소개 대본을 고치면 매장 태블릿 세 대가 새 대본과 음성을 함께 받습니다. 화면 디자인부터 매장 설치까지 맡았습니다.</p>
+          <div class="project-links"><a href="golf.html" class="cta">개발 과정 <span aria-hidden="true">→</span></a></div>
+        </article>
+        <article id="flow">
+          <a class="project-picture work-frame" href="flow-work.html" aria-label="Flow-Work 상세 소개">
+            <img src="images/flow-work-classic/01-ai-session.png" width="2912" height="1720" alt="Flow-Work에서 AI 대화에 팀원이 의견을 남기는 모습">
+          </a>
+          <div class="tagline">3인 팀 · 졸업작품 발표회 최우수상 <span>2025. 12 – 2026. 11</span></div>
+          <h3><a href="flow-work.html">Flow-Work</a></h3>
+          <p>개발 중에 팀원과 AI 대화를 공유하고 바로 피드백을 주고받는 기능을 제안했습니다. 협업 화면을 설계하고 통합 범위를 정했습니다.</p>
+          <div class="project-links"><a href="flow-work.html" class="cta">개발 과정 <span aria-hidden="true">→</span></a></div>
+        </article>
       </div>
-      <div class="delivery">
-        <h4>매장에서 쓰기 편하도록 배포 방식을 바꿨습니다</h4>
-        <p>파일 복사 대신 Wi-Fi로 자료를 보내 봤지만, 매장에서 쓰기에는 여전히 번거로웠습니다.<br>그래서 매장에서 한 번만 게시하면 각 기기가 새 자료를 가져가도록 바꿨습니다.</p>
-        <ol class="route">
-          <li><b>파일 가져오기</b><p>PC에서 만든 파일을 기기마다 옮겨서 적용했습니다.</p></li>
-          <li><b>매장 Wi-Fi로 전송</b><p>같은 네트워크에서 PC가 태블릿에 직접 보냈습니다.</p></li>
-          <li><b>서버에 한 번 게시</b><p>태블릿이 5분마다 서버에서 새 자료를 확인합니다.</p></li>
-        </ol>
-      </div>
-      <div class="note-block">
-        <h4>상담 중에는 보던 요금표를 유지합니다</h4>
-        <p>새 요금표는 상담을 마치고 첫 화면으로 돌아올 때 적용합니다.<br>인터넷이 끊겨도 마지막으로 받아 둔 자료로 상담을 이어갈 수 있습니다.</p>
-      </div>
-      <div class="stack"><b>개발 환경</b>JavaScript, Android (Java), Cloudflare Pages · Workers · R2</div>
-      <footer><a href="#index">이호섭 <i>/</i> 포트폴리오</a><span class="folio">02 <i>/</i> 07</span></footer>
     </section>
+    <section id="others" aria-labelledby="more">
+      <h2 id="more">추가 프로젝트</h2>
+      <div class="notes">
+        <details id="eatsafe">
+          <summary><strong>먹어도돼</strong><span>한식 메뉴판을 찍으면 음식 설명과 주문 전에 직원에게 확인할 내용을 알려주는 여행자용 웹</span></summary>
+          <div class="extra">
+            <p class="meta">4인 팀 팀장 · 개발 및 AWS 배포　/　2026. 08. 19 - 08. 27</p>
+            <h3>메뉴판에서 읽은 사실과 AI가 추정한 설명을 나눴습니다</h3>
+            <p>외국인 여행자가 ‘비빔밥’을 번역해도 어떤 재료가 들어가는지, 이 식당에서는 어떻게 만드는지까지 알기는 어렵습니다. 먹어도돼는 사진에서 음식 이름과 가격을 읽고, 음식 설명과 손님이 피하고 싶은 재료에 관한 정보를 보여 줍니다. 근거가 부족하면 직원에게 물어보도록 안내합니다.</p>
+            <p>팀원 세 명은 음식과 식당 데이터를 조사했고, 저는 팀장으로 개발과 AWS 배포를 주로 맡았습니다. 아래 구현과 검증은 AI 코딩 도구가 맡았고, 제가 정한 부분은 따로 적었습니다.</p>
 
-    <section class="page flow" id="flow" data-project="flow" aria-labelledby="flow-title">
-      <header class="running">
-        <h2><i class="mark" aria-hidden="true"></i>Flow-Work</h2>
-        <div>졸업작품 · 3인 팀 <span>2025. 12 – 진행 중</span></div>
-      </header>
-      <h3 id="flow-title">워크스페이스와 프로젝트의<br>메뉴가 서로 달랐습니다.</h3>
-      <p class="lead">Flow-Work는 팀원과 AI가 문서·회의·업무를 함께 관리하는 협업 도구입니다. 프로젝트 화면은 메뉴가 따로 있었고, AI 작업·팀 업데이트·멤버 화면은 워크스페이스에서만 볼 수 있었습니다.</p>
-      <figure class="desktop-shot">
-        <button class="zoom" type="button" aria-label="워크스페이스 개요 화면 확대">
-          <img src="images/final/flow-workspace-overview.png" alt="개요, AI 작업, 업무 영역, 저장소, 팀 업데이트, 멤버 탭이 있는 Flow-Work 워크스페이스 개요 화면">
-        </button>
-        <figcaption><b>통합 후 워크스페이스 개요</b> 프로젝트에 들어가도 같은 여섯 탭이 나옵니다. 2026년 10월, 검증용 데이터 화면입니다.</figcaption>
-      </figure>
-      <div class="analysis">
-        <div><h4>두 화면에 같은 탭 여섯 개</h4>
-          <p>개요, AI 작업, 업무 영역, 저장소, 팀 업데이트, 멤버를 워크스페이스와 프로젝트에 똑같이 두기로 했습니다. 시안의 예시 숫자는 옮기지 않고, 개요에는 실제 데이터를 센 값만 표시합니다.</p>
-        </div>
-        <div><h4>이번에 뺀 것: 프로젝트별 접근 권한</h4>
-          <p>권한까지 넣으면 누가 무엇을 볼 수 있는지와 서버의 권한 검사가 함께 바뀝니다. 그래서 누가 프로젝트에 참여하는지만 먼저 기록하고, 접근 권한은 다음으로 미뤘습니다.</p>
-        </div>
-      </div>
-      <div class="verification">
-        <div><b>브라우저 검증</b><span>주요 11개 · 복구 3개</span></div>
-        <div><b>범위 결정 기록</b><span>2026. 10. 13 · 접근 권한 보류</span></div>
-        <div><b>2026. 10. 15</b><span>PR #77</span></div>
-      </div>
-      <div class="stack"><b>개발 환경</b>React, TypeScript, NestJS, Supabase (PostgreSQL), Yjs</div>
-      <footer><a href="#index">이호섭 <i>/</i> 포트폴리오</a><span class="folio">03 <i>/</i> 07</span></footer>
-    </section>
+            <h4>01　한 식당만 고치지 않고 32,250곳을 전수 대조했습니다</h4>
+            <p>카카오에서 ‘868식당’을 찾다가 서울관광재단 자료에 있는 메뉴가 안 뜨는 걸 발견했습니다. 상호와 자치구가 같아도 지점명이 비어 있으면 연결하지 않는 규칙 때문이었습니다. 저는 이 식당만 수동으로 연결하면 같은 문제가 반복된다고 보고 다른 식당도 모두 대조해 달라고 요청했고, 분석 결과를 보고 이름이 겹쳐 구분할 수 없는 식당은 자동 연결에서 빼기로 했습니다.</p>
+            <table class="grid-table">
+              <thead><tr><th>검토한 규칙</th><th>판단</th></tr></thead>
+              <tbody>
+                <tr><th>지점명 필수 유지</th><td>지점명이 없는 20,150곳은 상호와 구가 유일해도 연결되지 않습니다.</td></tr>
+                <tr><th>상호와 구가 같으면 모두 연결</th><td>동명 식당 1,627곳에 다른 가게의 메뉴가 붙을 수 있습니다.</td></tr>
+                <tr class="chosen"><th>전체 자료에서 유일할 때만 연결 (선택)</th><td>지점명이 있으면 상호·지점·자치구를 모두 비교하고, 없으면 그 구에 같은 상호가 하나일 때만 연결합니다. 충돌하는 기록은 원본을 보존합니다.</td></tr>
+              </tbody>
+            </table>
+            <p>검색 후보는 12개로 제한돼 그 밖의 동명 식당을 놓칠 수 있었습니다. 그래서 후보와 함께 전체 자료 기준의 중복 수를 조회해, 보이지 않는 중복이 있으면 연결하지 않습니다.</p>
+            <figure class="stat-lines">
+              <figcaption>2026년 8월 25일 · 식당 연결 규칙 변경 기록</figcaption>
+              <dl>
+                <div><dt>서울관광재단 식당 32,250건</dt><dd>구분이 어려운 <b>1,627건</b>은 자동 연결에서 제외</dd></div>
+                <div><dt>강남역 주변 카카오 식당 89곳</dt><dd>같은 표본에서 규칙에 맞는 연결이 <b>8곳에서 13곳</b>으로 증가</dd></div>
+              </dl>
+              <small>강남의 ‘한마음식당’에 광진구 동명 식당의 메뉴가 연결되지 않는 것도 확인했습니다. 표본의 연결 수는 전체 일치율이 아니며, 과거 관광 자료만으로 현재 판매 여부나 재료를 확정할 수는 없습니다.</small>
+            </figure>
 
-    <section class="page responsibility" id="flow-work" data-project="flow" aria-labelledby="tasks-title">
-      <header class="running">
-        <h2><i class="mark" aria-hidden="true"></i>Flow-Work</h2>
-        <div>담당 기능과 검증 <span>제가 올린 PR 5건 병합</span></div>
-      </header>
-      <h3 id="tasks-title">두 관리자가 같은 멤버를<br>동시에 수정하면 어떻게 될까?</h3>
-      <p class="lead">두 관리자가 같은 참여 정보를 열어 두면 한쪽이 저장한 내용을 다른 쪽이 모른 채 덮어쓸 수 있습니다. 먼저 저장한 변경을 유지하고, 뒤늦게 저장을 시도한 관리자에게는 충돌을 알리도록 했습니다.</p>
-      <figure class="concurrent" aria-label="두 관리자가 같은 참여 정보를 수정하는 예시">
-        <div class="concurrent-head"><b>같은 멤버의 참여 정보 수정</b><span>처리 순서 예시</span></div>
-        <div class="lanes" aria-label="관리자 A의 저장을 반영하고 B의 뒤늦은 저장에는 충돌을 알림">
-          <div class="lane-label">관리자 A</div><div class="lane first"><span>수정 시작</span><strong>저장 완료</strong></div>
-          <div class="lane-label">관리자 B</div><div class="lane second"><span>수정 시작</span><strong>저장 충돌</strong></div>
-        </div>
-        <figcaption>먼저 저장한 A의 변경 사항이 유지됩니다.</figcaption>
-      </figure>
-      <div class="participation">
-        <h4>초대 수락과 프로젝트 배정은 한 트랜잭션으로</h4>
-        <p>초대만 수락하고 배정이 빠지는 경우를 막기 위해 두 작업을 묶었습니다. 같은 수락 요청이 다시 와도 결과가 달라지지 않습니다.</p>
-        <p class="source">PR #72 · #77 <i>/</i> 참여 정보와 적용 범위에 관한 DB 검증 29개 통과</p>
-      </div>
-      <div class="evidence">
-        <h4>함께 맡은 기능</h4>
-        <table>
-          <thead><tr><th>기능</th><th>구현한 동작</th><th>PR의 검증 기록</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">문서 창<small>#157</small></th><td>문서를 새 창으로 끌어 놓으면 본문에 링크까지 들어가던 문제를 고쳤습니다. 새 창 영역에 놓을 때만 창을 엽니다.</td><td>브라우저 드래그 경로 7개</td></tr>
-            <tr><th scope="row">회의 음성<small>#99 · #108</small></th><td>안건에 녹음을 첨부하면 음성을 글로 옮깁니다. 전사에 실패해도 파일을 다시 올릴 필요가 없습니다.</td><td>서버 테스트 15개<br>클라이언트 테스트 5개</td></tr>
-            <tr><th scope="row">알림 수신함<small>#157</small></th><td>미읽음 필터와 모두 읽기를 추가하고, 열람 권한이 없는 알림은 읽음으로 바꿀 수 없도록 했습니다.</td><td>서버 테스트 4개<br>DB 권한 테스트 5개</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <footer><a href="#index">이호섭 <i>/</i> 포트폴리오</a><span class="folio">04 <i>/</i> 07</span></footer>
-    </section>
+            <h4>02　사진을 찍은 뒤 메뉴를 또 고르지 않도록</h4>
+            <p>처음에는 설명이 없는 음식을 최대 세 개까지 다시 골라야 했습니다. 저는 촬영 직후 전체 메뉴의 설명을 볼 수 있게 하자고 제안했습니다. AI 도구로 기존 코드를 추적해 보니 첫 Bedrock 호출은 메뉴명과 가격만 읽고 있었습니다.</p>
+            <dl class="pipeline">
+              <div><dt>사실 추출</dt><dd><span>CLOVA OCR 글자·위치·신뢰도</span><i>→</i><span>Bedrock 1차: 메뉴명과 가격만</span><i>→</i><span class="gate">OCR 신뢰도 0.8 이상, 이름·가격이 원문에 있을 때만 신뢰</span></dd></div>
+              <div><dt>설명 보강</dt><dd><span>저장된 설명 먼저 조회</span><i>→</i><span>없는 메뉴만 5개씩 Bedrock 2차</span><i>→</i><span>기준 데이터로 재료 재해석</span></dd></div>
+            </dl>
+            <table class="grid-table">
+              <thead><tr><th>검토한 방법</th><th>판단</th></tr></thead>
+              <tbody>
+                <tr><th>최대 3개 선택 유지</th><td>호출은 적지만 이미 찾은 메뉴를 다시 골라야 하고 설명이 일부만 채워집니다.</td></tr>
+                <tr><th>이미지 호출 한 번에 모두 생성</th><td>메뉴판에서 읽은 사실과 메뉴 이름으로 추정한 설명이 한 응답에 섞입니다.</td></tr>
+                <tr class="chosen"><th>사실 추출 후 빠진 메뉴만 보강 (선택)</th><td>두 단계의 근거를 나눈 채 추가 선택을 없앱니다. 메뉴를 다시 고르는 화면과 전용 API는 제거했습니다.</td></tr>
+              </tbody>
+            </table>
+            <small>2026. 08. 27 · 저장된 메뉴 16개로 결과 화면의 배치를 확인했습니다. 새 메뉴 전체를 보강하는 실제 Bedrock 호출과 그 비용·지연은 측정하지 않았습니다.</small>
 
-    <section class="page eat" id="eatsafe" data-project="eatsafe" data-site-only aria-labelledby="eat-title">
-      <header class="running">
-        <h2><i class="mark" aria-hidden="true"></i>먹어도돼 <small>EatSafe Korea</small></h2>
-        <div>AWS 프로젝트 · 4인 팀 <span>2026. 08. 19 – 27</span></div>
-      </header>
-      <h3 id="eat-title">메뉴판 사진만으로<br>알레르기 유발 식품을 알 수 있을까?</h3>
-      <p class="lead">외국인 관광객이 메뉴판을 찍어 한식과 알레르기 정보를 확인하는 모바일 웹을 만들었습니다.<br>9일 동안 팀장으로 앱 개발과 배포를 주로 맡았고, 팀원 세 명은 데이터를 조사했습니다.</p>
-      <div class="phones">
-        <button class="zoom" type="button" aria-label="먹어도돼 첫 화면 확대"><img src="images/eatsafe/01-home.png" alt="먹어도돼 메뉴판 사진 선택 화면"></button>
-        <button class="zoom" type="button" aria-label="알레르기 선택 화면 확대"><img src="images/eatsafe/02-allergy-select.png" alt="손님이 잣과 땅콩을 피해야 할 식품으로 선택한 화면"></button>
-        <div class="steps">
-          <div><h4>메뉴판 촬영</h4><p>손님이 사진을 올리면 AI가 메뉴명과 가격만 읽습니다.</p></div>
-          <div><h4>피할 식품 선택</h4><p>손님이 고른 식품을 메뉴에 연결된 성분 자료와 대조합니다.</p></div>
-          <div><h4>근거가 없을 때</h4><p>자료가 없는 메뉴는 <b>‘성분 미확인’</b>으로 표시합니다.</p></div>
-        </div>
-      </div>
-      <div class="menu-detail">
-        <div>
-          <h4>식당 주인의 확인</h4>
-          <p>관리 화면에는 AI가 추정한 재료와 검증 상태가 보입니다. 식당 주인이 재료를 검토하기 전에는 ‘확인 필요’로 표시합니다.</p>
-        </div>
-        <button class="zoom menu" type="button" aria-label="식당 메뉴 관리 전체 화면 확대"><img src="images/eatsafe/04-partner-menu.png" alt="식당의 메뉴 관리 화면에서 AI 추정 재료와 확인 완료, 확인 필요 상태를 비교한 예시"></button>
-      </div>
-      <div class="stack"><b>개발 환경</b>Next.js, PostgreSQL, AWS Bedrock · Polly</div>
-      <footer><a href="#index">이호섭 <i>/</i> 포트폴리오</a><span class="folio">05 <i>/</i> 07</span></footer>
-    </section>
+            <h4>03　AI 추정만으로는 ‘먹어도 됨’ 후보가 되지 않게</h4>
+            <p>초기 구현에서는 근거를 보여 주는 화면과 주의 표시를 결정하는 코드가 서로 다른 정보를 보고 있었습니다. 판정 전에 재료 이름을 기준 데이터와 먼저 대조하도록 순서를 바꿨고, 기준 자료가 아는 재료에 AI만 주장한 알레르기는 직원 확인으로 남깁니다. 판정은 피할 재료 확인 → 직원 확인 → ‘먹어도 됨’ 후보 순서로 내립니다.</p>
+            <table class="grid-table">
+              <thead><tr><th>근거</th><th>피하기 경고</th><th>‘먹어도 됨’ 후보</th><th>지점 판매 주장</th></tr></thead>
+              <tbody>
+                <tr><th>매장 확인</th><td>가능</td><td>가능</td><td>가능</td></tr>
+                <tr><th>브랜드 공식 공개표</th><td>가능</td><td>가능</td><td>불가</td></tr>
+                <tr><th>AI 추정 성분, 브랜드 참고 자료</th><td>가능</td><td>불가</td><td>불가</td></tr>
+                <tr><th>공공 메뉴명, 음식 종류, 근거 부족</th><td>불가</td><td>불가</td><td>불가</td></tr>
+              </tbody>
+            </table>
 
-    <section class="page infrastructure" id="aws" data-project="eatsafe" data-site-only aria-labelledby="aws-title">
-      <header class="running">
-        <h2><i class="mark" aria-hidden="true"></i>먹어도돼 <small>EatSafe Korea</small></h2>
-        <div>배포와 복구 <span>AWS 서울 리전</span></div>
-      </header>
-      <h3 id="aws-title">앱과 데이터베이스를<br>EC2 한 대에 올린 이유</h3>
-      <p class="lead">개념 검증 단계라 얼마나 많은 사람이 쓸지 알기 어려웠습니다. 요청이 적어도 매달 드는 비용을 줄이려고 처음에 따로 구성했던 앱 서버와 데이터베이스를 한곳에 모았습니다.</p>
-      <div class="architecture">
-        <div class="old">
-          <b>초기 설계</b>
-          <p>ALB + ECS Fargate + RDS</p>
-          <small>트래픽 분산, 앱 실행, DB를 분리</small>
-        </div>
-        <div class="new">
-          <b>실제 배포</b>
-          <p>EC2 t3.small 한 대</p>
-          <small>Nginx · Docker · PostgreSQL</small>
-        </div>
-        <div class="estimate">
-          <strong>27–32<span>달러</span></strong>
-          <p>배포 당시 월 예상 비용</p>
-        </div>
-      </div>
-      <div class="recovery">
-        <h4>한 대가 멈추면 앱과 DB가 함께 멈춥니다</h4>
-        <p>처음에는 백업만 있고 복원 절차가 없었습니다. 장애가 났을 때 어떤 파일로 데이터를 복구할 수 있는지 확인하고 복원을 실행할 수 있도록 검증 절차와 도구를 추가했습니다.</p>
-        <ol class="route">
-          <li><b>매일 백업</b><p>PostgreSQL 백업 파일을 S3에 14일간 보관합니다.</p></li>
-          <li><b>파일 검증</b><p>SHA-256 체크섬을 대조해 백업 파일의 손상 여부를 확인합니다.</p></li>
-          <li><b>승인 후 복원</b><p>담당자가 명시적으로 승인한 경우에만 복원을 실행합니다.</p></li>
-        </ol>
-      </div>
-      <div class="operations">
-        <div><h4>배포 전후 검사</h4><p>GitHub Actions에서 앱 검사와 빌드, 인프라 코드 검사, Docker 빌드를 통과한 뒤 배포합니다. 배포 후에는 서비스가 응답하는지 확인합니다.</p></div>
-        <div><h4>인증 정보 관리</h4><p>GitHub Actions는 OIDC로 AWS에 인증합니다. 백업 스크립트에 남아 있던 평문 비밀번호를 지우고 DB 계정과 API 키는 Secrets Manager에 보관합니다.</p></div>
-      </div>
-      <div class="stack"><b>구현 범위</b>API 라우트 파일 22개, 설계 결정 기록 36건</div>
-      <footer><a href="#index">이호섭 <i>/</i> 포트폴리오</a><span class="folio">06 <i>/</i> 07</span></footer>
-    </section>
+            <h4>04　배포는 끝났는데 식당 데이터가 0건이었습니다</h4>
+            <p>앱과 PostgreSQL을 EC2 한 대에 둔 배포 환경에는 기본 음식 목록만 있었고, 로컬에서 조회되던 서울 관광 식당과 메뉴는 0건이었습니다. 기존 자동 백업에는 복원 절차와 체크섬이 없었습니다. 저는 로컬 데이터가 배포본에서도 동작해야 한다는 우선순위를 정하고, 발표뿐 아니라 장애에 대비한 준비도 요청했습니다.</p>
+            <table class="grid-table">
+              <thead><tr><th>검토한 방법</th><th>판단</th></tr></thead>
+              <tbody>
+                <tr><th>서버에서 공공 자료 다시 적재</th><td>원본 제공처에 다시 의존하고, 로컬에서 검증한 스냅숏과 달라질 수 있습니다.</td></tr>
+                <tr><th>EBS 스냅숏만 사용</th><td>서버 전체 복구에는 유리하지만 DB 단위 검증과 선택 복원이 어렵습니다.</td></tr>
+                <tr><th>바로 RDS로 이전</th><td>장기 운영에는 맞지만 발표 직전에 구조와 비용, 네트워크를 함께 바꿉니다.</td></tr>
+                <tr class="chosen"><th><code>pg_dump</code> 덤프 + S3 + SHA-256 (선택)</th><td>지금 구조를 유지하면서 복원 절차를 직접 검증할 수 있습니다.</td></tr>
+              </tbody>
+            </table>
+            <p>복원 도구는 S3에서 덤프와 체크섬을 받아 SHA-256과 목차(<code>pg_restore --list</code>)를 검사합니다. 기본은 검사만 하는 모드이고, 실제 복원 때는 현재 DB를 먼저 백업하고 앱을 멈춘 뒤 한 트랜잭션으로 복원합니다. 백업 스크립트에 평문으로 들어 있던 DB 비밀번호도 뺐습니다.</p>
+            <small>2026. 08. 27 · 이관 덤프를 이 경로로 복원한 뒤 배포 DB에서 식당 32,250건과 메뉴 873,117건, 상태 확인과 일본어 메뉴 조회의 HTTP 200을 확인했습니다. 매일 백업은 검사 모드까지 확인했습니다. 서버 한 대 구조라 복원하는 동안 서비스가 멈춥니다.</small>
+            <p class="meta">Next.js · TypeScript · PostgreSQL · Amazon Bedrock · CLOVA OCR · AWS EC2, S3, CloudFront, CDK　/　조사·구현·이관·검증은 AI 코딩 도구가 맡았습니다.</p>
+          </div>
+        </details>
+        <details id="aria">
+          <summary><strong>ARIA</strong><span>집에서 말로 등록한 일정을 외출 중 휴대폰에서 바꾸고, 다시 집에서 음성으로 확인하는 개인 AI 비서</span></summary>
+          <div class="extra">
+            <p class="meta">개인 프로젝트　/　2026. 03 - 진행 중</p>
+            <h3>집에서 말한 약속을 밖에서도 이어서 관리하고 싶었습니다</h3>
+            <p>집에서 “내일 오전 9시에 도서관 갈 거야”라고 말해 두고, 외출 중에 약속이 바뀌면 휴대폰에서 시간을 고칩니다. 집에 돌아와 다음 일정을 물으면 바뀐 시간으로 답하도록, 음성 프로그램과 iPhone 앱이 Mac mini에서 실행하는 같은 FastAPI 서버를 쓰게 했습니다.</p>
+            <div class="aria-route" aria-label="기기와 서버가 맡은 역할">
+              <span><b>음성 프로그램</b>말로 등록하고 묻기</span><i aria-hidden="true">↔</i>
+              <span><b>Mac mini 서버</b>요청 해석과 일정 저장</span><i aria-hidden="true">↔</i>
+              <span><b>iPhone 앱</b>일정 조회와 변경</span>
+            </div>
+            <p>다른 사람도 쓸 수 있게 준비하면서, 한 사람의 데이터가 다른 사람에게 보이거나 섞이는 곳을 차례로 고쳤습니다. 방향과 순서는 제가 정했고, 설계와 구현, 검사는 AI 코딩 도구가 맡았습니다.</p>
 
-    <section class="page aria" id="aria" data-project="aria" aria-labelledby="aria-title">
-      <header class="running">
-        <h2><i class="mark" aria-hidden="true"></i>ARIA</h2>
-        <div>개인 프로젝트 <span>2026. 03 – 진행 중</span></div>
-      </header>
-      <h3 id="aria-title">휴대폰이 요청을 다시 보내도<br>일정은 한 번만 저장합니다.</h3>
-      <p class="lead">집에서 말로 등록한 일정을 휴대폰에서 보고, 휴대폰에서 바꾼 시간을 집 스피커로 듣고 싶었습니다. 집에 있는 Mac mini에 서버를 두고 PC 음성 클라이언트와 iOS 앱을 연결했습니다.</p>
-      <div class="voice">
-        <div class="story">
-          <h4>저장은 끝났는데<br>응답이 끊긴다면</h4>
-          <p>휴대폰에서는 저장이 됐는지 알 수 없어 같은 요청을 다시 보낼 수 있습니다.</p>
-          <p>서버가 먼저 요청 번호를 기록하고, 저장을 마치면 결과도 함께 남기도록 했습니다.</p>
-          <p class="shot-note">화면은 iOS 시뮬레이터에서 예시 일정으로 찍었습니다.</p>
-        </div>
-        <button class="zoom" type="button" aria-label="ARIA 홈 화면 확대"><img src="images/final/aria-home.png" alt="ARIA iOS 앱 홈: 오늘 흐름과 다음 일정, 출발 시각"></button>
-        <button class="zoom" type="button" aria-label="ARIA 캘린더 화면 확대"><img src="images/final/aria-calendar.png" alt="ARIA iOS 앱 캘린더: 선택한 날의 일정을 펼친 화면"></button>
+            <h4>01　요청에 담긴 사용자 ID를 그대로 믿고 있었습니다</h4>
+            <p>앱 API에도 소유자 검사는 있었지만, 비교 기준이 클라이언트가 보낸 <code>user_id</code>였습니다. 값을 빼면 주인 계정으로 처리됐습니다. 저는 요청마다 사용자를 확인하는 방향에 동의하고, 이 작업이 끝나기 전에는 다른 사람에게 열지 않는다는 조건과 작업 순서(로그인 → 사용자별 분리 → 요청 제한 → 탈퇴 → 차단 모드 전환)를 정했습니다.</p>
+            <p>AI 도구는 경로마다 검사를 넣는 대신 미들웨어 한 곳에서 처리하는 방식을 택했습니다. 경로 함수가 60개가 넘어 하나라도 빠지면 그대로 뚫리기 때문입니다. 기기마다 토큰과 허용 범위를 주고, 토큰은 SHA-256 값으로 저장합니다. 미들웨어가 <code>user_id</code>를 토큰의 사용자로 덮어쓰고, 남의 자원은 각 API가 존재 여부를 드러내지 않도록 404로 답합니다.</p>
+            <table class="grid-table">
+              <thead><tr><th>남의 데이터를 노린 요청</th><th>변경 전</th><th>변경 후 · 토큰 없음 / 다른 사용자 / PC 앱</th></tr></thead>
+              <tbody>
+                <tr><th>일정 조회</th><td>남의 데이터 응답</td><td>401 / 자기 데이터만 / 자기 데이터만</td></tr>
+                <tr><th>할 일 삭제</th><td>삭제됨</td><td>401 / 404 / 404</td></tr>
+                <tr><th>기억 전체 삭제</th><td>삭제됨</td><td>401 / 자기 것만 / 403 범위 밖</td></tr>
+                <tr class="chosen"><th>남의 데이터에 닿은 경우</th><td>8개 중 8개</td><td>24개 중 0개</td></tr>
+              </tbody>
+            </table>
+            <small>2026. 12. 05 · 12. 07 · 임시 SQLite와 테스트 클라이언트로 같은 요청을 보낸 결과입니다. 변경 후는 세 종류의 토큰으로 8가지 요청을 보냈습니다.</small>
+            <p>바로 막으면 토큰이 없는 기존 기기가 멈출 수 있어, 운영 Mac mini는 처음에 기록 모드로 돌렸습니다. 토큰 없는 요청의 출처가 1분마다 서버를 조회하는 PC 앱임을 찾아 기기를 등록했고, 그런 요청이 0건이 된 것을 확인한 뒤 DB를 백업하고 차단 모드로 바꿨습니다. 이후 토큰 없는 외부 요청은 401, 등록된 PC 앱은 정상 응답을 받았습니다.</p>
+
+            <h4>02　한 사람이 바꾼 말투가 다른 사람에게도 적용될 수 있었습니다</h4>
+            <p>프로필(AI 이름, 호칭, 말투, 추가 지시)이 파일 하나에 있어서, 다른 사람이 말투를 바꾸면 주인의 설정도 바뀌는 구조였습니다. 저는 답변 캐시와 프로필, 대화 상태를 사용자별로 완전히 나누는 것을 다음 작업으로 정했습니다. AI 도구가 DB 테이블 38개와 공유 파일을 조사해 실제로 섞이는 곳을 찾았습니다.</p>
+            <table class="grid-table">
+              <thead><tr><th>섞일 수 있는 곳</th><th>조사 결과</th><th>처리</th></tr></thead>
+              <tbody>
+                <tr><th>프로필</th><td>파일 하나를 모두 공유</td><td>사용자별 테이블에 저장, 기존 설정은 최초 한 번만 이전</td></tr>
+                <tr><th>기본값 목록</th><td>얕은 복사로 안쪽 목록을 공유</td><td><code>deepcopy</code>로 새로 복사</td></tr>
+                <tr><th>답변 캐시</th><td>질문만으로 조회, 서버 경로에는 미연결</td><td><code>user_id</code> 추가, 예전 행 삭제</td></tr>
+                <tr><th>집 위치와 장소</th><td>파일 하나를 공유</td><td>사용자별 테이블</td></tr>
+                <tr><th>대화 상태</th><td>이미 사용자와 세션으로 구분</td><td>변경 없음</td></tr>
+              </tbody>
+            </table>
+            <small>2026. 12. 08 · 얕은 복사 검사는 수정 전 코드에서 실패하는 것을 먼저 확인했습니다. 실제 사용자에게 생긴 문제가 아니라, 파일이 하나일 때 드러나지 않던 버그를 테스트로 재현한 것입니다.</small>
+
+            <h4>03　저장은 끝났는데 휴대폰이 응답을 받지 못했다면</h4>
+            <p>연결이 끊긴 순간 서버가 일정을 저장했는지 휴대폰은 알 수 없습니다. AI 도구가 설계한 방식은 쓰기 전에 사용자와 요청 번호로 영수증 행을 먼저 잡고(<code>ON CONFLICT DO NOTHING</code>), 입력 내용의 SHA-256을 함께 남깁니다.</p>
+            <table class="grid-table">
+              <thead><tr><th>같은 요청 번호의 상태</th><th>서버 처리</th></tr></thead>
+              <tbody>
+                <tr><th>처음 받은 요청</th><td>실행하고 결과를 저장</td></tr>
+                <tr><th>처리가 끝난 같은 내용</th><td>저장된 결과를 그대로 반환</td></tr>
+                <tr><th>같은 번호, 다른 내용</th><td>HTTP 409</td></tr>
+                <tr><th>결과가 불분명함</th><td>다시 실행하지 않고 HTTP 409</td></tr>
+              </tbody>
+            </table>
+            <small>4개 스레드가 같은 요청을 동시에 보내도 한 번만 실행되는 테스트가 있습니다. 작업이 예외로 끝나면 영수증이 처리 중으로 남아 같은 번호가 409를 받는 한계가 기록돼 있습니다.</small>
+
+            <h4>04　메모의 시간을 고치면 원래 일정도 바뀌도록</h4>
+            <p>메모에는 약속과 할 일, 단순한 생각이 섞여 있습니다. 저는 자동 분류 대신 원문을 보존하고, 사용자가 버튼을 눌러 확인한 줄만 등록하는 방식을 골랐습니다. 메모에서 약속 시간을 고친 뒤 ‘다시 반영’을 누르면 원래 줄과 연결된 일정의 시간이 바뀝니다.</p>
+            <p>메모 줄과 일정의 연결은 별도 테이블에 기본 키로 저장해, 같은 줄로 일정이 두 번 만들어지지 않게 했습니다. 연결 기록과 일정 저장은 함께 처리해 일정이 저장되지 않으면 연결도 남지 않습니다. 검사는 같은 줄을 차례로 두 번 누르거나 앞에 다른 줄을 추가한 경우까지이고, 두 기기의 동시 요청은 시험하지 않았습니다.</p>
+            <p class="meta">Python · FastAPI · SQLite · SwiftUI　/　설계·구현·검사는 AI 코딩 도구가 맡았고, 재전송 처리는 AI 도구가 설계했습니다.</p>
+          </div>
+        </details>
       </div>
-      <div class="receipt">
-        <h4>요청 번호와 내용을 대조한 뒤 처리합니다</h4>
-        <dl>
-          <div><dt>처음 받은 요청</dt><dd>요청 번호와 내용을 기록하고 일정을 저장합니다.</dd></div>
-          <div><dt>이미 끝난 같은 요청</dt><dd>기존 처리 결과를 반환합니다. 일정은 한 건으로 남습니다.</dd></div>
-          <div><dt>내용이 다르거나 결과가 불분명할 때</dt><dd>HTTP 409를 반환하고 현재 목록을 확인하도록 안내합니다.</dd></div>
-        </dl>
-      </div>
-      <div class="stack"><b>개발 환경</b>Python, FastAPI, SQLite, SwiftUI, Docker, Cloudflare Access</div>
-      <footer><a href="#index">이호섭 <i>/</i> 포트폴리오</a><a href="mailto:lmusiclz433@gmail.com">lmusiclz433@gmail.com</a><span class="folio">07 <i>/</i> 07</span></footer>
     </section>
   </main>
-  <dialog id="viewer" aria-label="프로젝트 화면 확대 보기">
-    <button type="button" id="close-viewer">닫기</button><img alt="">
-  </dialog>
+  <footer id="contact" class="frame">
+    <strong>이호섭</strong>
+    <a href="mailto:lmusiclz433@gmail.com">lmusiclz433@gmail.com</a>
+    <a href="https://github.com/seopyi" rel="noreferrer">GitHub ↗</a>
+    <a href="#start">처음으로 ↑</a>
+  </footer>
   <script>
-    // 제출용 짧은 판: 주소 끝에 ?short 를 붙이면 data-site-only 요소를 빼고 쪽 번호를 다시 매긴다.
-    if (new URLSearchParams(location.search).has('short')) {
-      document.querySelectorAll('[data-site-only]').forEach(el => el.remove());
-    }
-    const pages = [...document.querySelectorAll('main > .page')];
-    const two = n => String(n).padStart(2, '0');
-    pages.forEach((page, i) => {
-      const folio = page.querySelector('.folio');
-      if (folio) folio.innerHTML = two(i + 1) + ' <i>/</i> ' + two(pages.length);
-    });
-    document.querySelectorAll('.index a').forEach(link => {
-      const project = document.querySelector(link.hash).dataset.project;
-      const own = pages.filter(page => page.dataset.project === project);
-      const from = pages.indexOf(own[0]) + 1, to = pages.indexOf(own[own.length - 1]) + 1;
-      link.querySelector('strong').textContent = from === to ? two(from) : two(from) + '–' + two(to);
-    });
-    const dialog = document.querySelector('#viewer');
-    const detail = dialog.querySelector('img');
-    document.querySelectorAll('.zoom').forEach(button => {
-      button.addEventListener('click', () => {
-        const preview = button.querySelector('img');
-        detail.src = preview.src;
-        detail.alt = preview.alt;
-        dialog.showModal();
-      });
-    });
-    dialog.addEventListener('click', () => dialog.close());
-    document.querySelector('#print').addEventListener('click', () => window.print());
-    const navLinks = document.querySelectorAll('.navigator a');
-    function syncNav() {
-      let current = navLinks[0];
-      for (const link of navLinks) {
-        if (document.querySelector(link.hash).getBoundingClientRect().top < innerHeight * .42) current = link;
-      }
-      for (const link of navLinks) {
-        if (link === current) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
+    function revealProject(){
+      const section = document.getElementById(location.hash.slice(1))
+      if (section && section.matches('#others details')) {
+        section.open=true
+        section.scrollIntoView({block:'start',behavior:'instant'})
       }
     }
-    window.addEventListener('scroll', syncNav, {passive: true});
-    window.addEventListener('resize', syncNav);
-    syncNav();
+    window.addEventListener('hashchange', revealProject)
+    revealProject()
   </script>
 </body>
 </html>
