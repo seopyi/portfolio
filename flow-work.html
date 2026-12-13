@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow-Work | 이호섭 포트폴리오</title>
+  <meta name="description" content="AI 세션 공유를 제안한 배경과 개발팀의 협업 화면을 설계하고 통합한 과정">
+  <link rel="stylesheet" href="flow-work-preview.css">
+  <link rel="stylesheet" href="portfolio-v2.css">
+  <link rel="stylesheet" href="cases-v4.css">
+  <script defer src="flow-work-preview.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/></symbol>
+    <symbol id="prize" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 2v5m-4 2h8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="frame">
+      <a class="brand" href="index.html#flow" aria-label="포트폴리오 목록으로">이호섭 <small>프로젝트 목록</small></a>
+      <nav aria-label="프로젝트 소개">
+        <a href="#session" aria-current="location">AI 세션 공유</a>
+        <a href="#origin">기획 배경</a>
+        <a href="#build">개발 과정</a>
+        <a href="#learned">회고</a>
+      </nav>
+      <button class="gallery-link" aria-label="실제 화면 6장 보기" data-open="0" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#grid"/></svg>화면 둘러보기</button>
+    </div>
+  </header>
+  <main>
+    <section id="session" class="frame hero" aria-labelledby="title">
+      <div class="award"><svg aria-hidden="true"><use href="#prize"/></svg>Flow-Work　/　개발팀 협업 도구　/　졸업작품 발표회 최우수상</div>
+      <h1 id="title">팀원의 의견을 작업 중인 Codex에서 확인합니다</h1>
+      <p class="lead">같은 회의를 마치고도 코드를 합칠 때가 돼서야 서로 다르게 이해한 부분이 보였습니다.<br>
+        저는 개발 도중에 방향을 맞출 수 있도록 <strong>AI와 나누는 대화를 팀원에게 실시간으로 공유</strong>하자고 제안했습니다.</p>
+      <figure class="feature handoff" aria-label="회의실 예약 기능을 개발하는 팀의 의견 전달 예시">
+        <div class="exchange">
+          <div class="pane workspace">
+            <div class="pane-head">
+              <strong><b aria-hidden="true">W</b> Flow Work</strong>
+              <span class="live-dot">AI 세션 공유 중</span>
+            </div>
+            <div class="pane-body">
+              <div class="context-line"><span>공유 중인 대화</span>
+                <p>예약이 겹치면 다음 빈 시간을 제안할까요?</p>
+              </div>
+              <div class="comment">
+                <strong>최서윤 <small>팀 의견</small></strong>
+                <p>참석자 일정도 있으니 새 시간으로 바꾸기 전에 예약자에게 먼저 물어보면 좋겠어요.</p>
+                <span class="policy-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H5v18h14V9Zm0 0v6h6M9 13h6m-6 4h4"/></svg>회의실 예약 정책</span>
+              </div>
+            </div>
+          </div>
+          <svg class="handoff-arrow" viewBox="0 0 48 28" aria-hidden="true"><path d="M4 14h39M32 4l11 10-11 10"/></svg>
+          <div class="pane codex-side">
+            <div class="pane-head">
+              <strong><svg class="terminal" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="5"/><path d="m7 9 3 3-3 3m6 0h4"/></svg>Codex</strong>
+              <span>개발자 화면</span>
+            </div>
+            <div class="pane-body">
+              <div class="incoming">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7Zm5 10a2.5 2.5 0 0 0 4 0"/></svg>
+                팀 의견 도착
+              </div>
+              <p>최서윤 님이 시간을 바꾸기 전에 예약자에게 확인하자고 제안했어요. 첨부한 <strong>‘회의실 예약 정책’</strong>을 검토할까요?</p>
+              <p class="reply">응, 지금 구현과 다른 점만 알려 줘.<br>코드는 아직 바꾸지 마.</p>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <span>팀 의견 수신을 켠 경우를 재구성한 예시입니다. 문서 검토와 코드 수정은 각각 개발자가 결정합니다.</span>
+          <button data-open="0" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#expand"/></svg>실제 공유 화면 보기</button>
+        </figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>프로젝트</dt><dd>3인 팀 졸업작품</dd></div>
+        <div><dt>개발 기간</dt><dd>2025. 12 – 2026. 11</dd></div>
+        <div><dt>내 역할</dt><dd>세션 공유 제안, 멤버·프로젝트 화면 설계, 통합 범위 결정</dd></div>
+      </dl>
+    </section>
+    <section id="origin" class="tint" aria-labelledby="why">
+      <div class="frame pair">
+        <div class="story">
+          <h2 id="why">회의를 시작할 때마다<br>지난 결정을 찾아다녔습니다</h2>
+          <p>일정은 Notion에, 논의는 Discord에, 화면 흐름은 Excalidraw에 남았습니다. Git 저장소에서 코드를 보다가 그 기능을 왜 그렇게 만들기로 했는지 궁금하면 세 곳을 다시 뒤져야 했습니다.</p>
+          <p>처음에는 업종을 가리지 않고 쓸 수 있는 협업 도구를 구상했습니다. 하지만 다른 분야에서 일하는 사람들이 어디서 불편을 겪는지 잘 몰랐습니다. 그래서 저희가 매일 겪는 개발팀의 문제부터 풀기로 했습니다.</p>
+          <p>저희 팀은 업무 하나에 회의록과 문서, 화이트보드, AI 세션을 연결했습니다. 예를 들어 ‘예약이 겹쳤을 때’라는 업무를 열면, 새 시간을 제안하기로 한 회의록부터 구현 중인 AI 대화까지 따라갈 수 있습니다.</p>
+        </div>
+        <figure>
+          <button class="capture relations-crop" data-open="2" aria-haspopup="dialog" aria-label="업무와 연결된 문서, 회의, AI 세션 화면 확대">
+            <img src="images/flow-work-classic/03-relations.png" width="3120" height="2348" alt="예약 충돌 처리 회의, AI 업무 세션, API 명세, 예약 정책, 시간 선택 화이트보드가 연결된 업무 화면">
+          </button>
+          <figcaption><span>한 업무에 연결된 다섯 가지 자료</span><button data-open="2" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#expand"/></svg>업무 전체 보기</button></figcaption>
+        </figure>
+      </div>
+      <div class="frame notes">
+        <details>
+          <summary>팀원의 의견은 언제 Codex에 전달되나요?</summary>
+          <p>대화 공유와 팀 의견 수신은 따로 설정합니다. 수신을 켜면 Codex는 작업 중 도구를 실행한 뒤나 다음 사용자 메시지를 받을 때 의견을 확인할 수 있습니다. 수신을 꺼 둔 동안 남긴 의견은 Flow-Work에만 저장됩니다.</p>
+          <p class="record">2026년 10월 26일 팀의 로컬 검증에서는 로그인 정책 문서를 첨부하고 기존 코드와 비교해 달라고 요청했습니다. Codex는 두 방식의 차이를 설명했고, 작업자가 수정을 요청한 뒤에야 예시 파일을 변경했습니다.</p>
+        </details>
+        <details>
+          <summary>AI도 업무에 연결된 자료를 읽을 수 있나요?</summary>
+          <p>Flow-Work의 AI는 현재 업무에서 연결된 자료를 따라가며 사용자가 열람할 수 있는 원문을 찾아 읽습니다. 뒤늦게 합류한 팀원은 공유 세션의 요약을 요청하거나, 대화에서 무엇을 결정했고 어떤 작업이 남았는지 물어볼 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>팀이 정한 규칙을 AI에 어떻게 전달할까요?</summary>
+          <p>AI 허브에서 팀 문서의 특정 버전을 지침으로 정합니다. Flow-Work 안에서 AI가 자료를 변경할 때에는 작업별로 자동 적용할지, 승인을 받을지, 사용하지 않을지 정할 수 있습니다. 서버는 변경 전에 사용자의 권한과 AI에 맡긴 범위를 확인합니다. 지침 자체를 바꾸려면 사람의 승인이 필요합니다.</p>
+        </details>
+      </div>
+    </section>
+    <section id="build" class="frame build" aria-labelledby="contribution">
+      <div class="story intro cases">
+        <h2 id="contribution">말로 합의한 내용을 화면으로 확인했습니다</h2>
+        <p>저희는 회의에서 정한 핵심 동작부터 AI로 빠르게 만들어 함께 눌러 봤습니다. 같은 버튼을 눌렀을 때 각자 어떤 결과를 기대했는지 이야기하고, 다른 부분을 고친 뒤 다음 기능으로 넘어갔습니다.</p>
+        <p>처음에는 프로젝트에 누가 참여하는지 보려면 워크스페이스로 돌아가야 했습니다. 저는 세 가지 시안을 비교해 두 화면에 공통으로 쓸 탭을 설계했습니다. 같은 ‘멤버’ 탭이라도 워크스페이스에서는 팀 전체의 배정을, 프로젝트 안에서는 참여자와 초대 현황을 보여 주도록 했습니다.</p>
+        <p class="role">제가 올린 PR 다섯 건이 팀 저장소에 병합됐습니다. 화면 설계와 작업 범위는 제가 정했고, 코드 조사와 구현, 자동 검사는 AI 코딩 도구가 맡았습니다. 아래 내용은 제 PR이 병합된 2026년 10월 당시 코드 기준이며, 이후 팀원이 일부를 다시 작성했습니다.</p>
+
+        <span class="step">01 참여 관리</span>
+        <h3>먼저 저장한 관리자의 변경이 사라지지 않도록</h3>
+        <p>멤버 화면에서는 한 사람이 어느 프로젝트에 참여하는지 목록 전체를 한 번에 저장합니다. 관리자 두 명이 같은 멤버의 화면을 열어 두고 차례로 저장하면, 뒤에 저장한 쪽이 앞의 변경을 지울 수 있었습니다. 기존 초대 수락도 워크스페이스 가입과 초대 정리를 따로 요청해서, 중간에 실패하면 일부만 반영된 상태가 남을 수 있었습니다.</p>
+        <h4>처음 읽은 목록과 지금 목록이 다르면 저장하지 않습니다</h4>
+        <p>화면은 대화상자를 열 때 읽은 참여 목록을 저장 요청에 함께 보냅니다. PostgreSQL 함수가 워크스페이스 행을 <code>FOR UPDATE</code>로 잠근 뒤 현재 목록을 같은 순서로 만들어 비교하고, 다르면 저장을 거절합니다. NestJS 서버는 이 오류를 HTTP 409와 ‘다른 관리자가 참여 현황을 변경했습니다’ 안내로 바꿉니다. 별도의 버전 컬럼 대신 읽어 둔 목록 자체를 비교하는 낙관적 동시성 제어입니다.</p>
+        <dl class="pipeline">
+          <div><dt>관리자 A</dt><dd><span>[개발] 읽음</span><i>→</i><span>[개발, 디자인] 저장</span><i>→</i><span>잠금 · 비교 일치 · 교체</span></dd></div>
+          <div><dt>관리자 B</dt><dd><span>[개발] 읽음</span><i>→</i><span>[개발] 기준으로 저장</span><i>→</i><span class="gate">현재 [개발, 디자인] · HTTP 409</span></dd></div>
+        </dl>
+        <h4>초대 수락은 하나의 DB 함수 안에서 끝냅니다</h4>
+        <table class="grid-table">
+          <thead><tr><th>상황</th><th>위험</th><th>처리</th></tr></thead>
+          <tbody>
+            <tr><th>초대 수락</th><td>가입과 초대 정리를 따로 요청</td><td>한 함수에서 잠금 → 재확인 → 가입 → 프로젝트 배정 → 수락 기록</td></tr>
+            <tr><th>수락 요청 재전송</th><td>중복 가입</td><td>이미 수락한 초대는 성공으로 응답하고, 가입은 <code>ON CONFLICT DO NOTHING</code></td></tr>
+            <tr><th>그사이 프로젝트 보관</th><td>일부 프로젝트만 배정</td><td>전체를 거절하고 초대는 대기 상태로 남김</td></tr>
+          </tbody>
+        </table>
+        <div class="measure">
+          <table>
+            <caption>2026. 10. 14 · 로컬 환경에서 통과한 당시 검사</caption>
+            <thead><tr><th>검사</th><th>결과</th></tr></thead>
+            <tbody>
+              <tr><td>PostgreSQL 함수 검사 (pgTAP)</td><td>20개 통과</td></tr>
+              <tr><td>로컬 API를 쓴 브라우저 시나리오</td><td>13개 통과</td></tr>
+            </tbody>
+          </table>
+          <small>오래된 대화상자에서 저장하면 409를 받고 다른 관리자의 변경이 남는지, 수락과 취소를 동시에 보내도 완전한 가입이나 완전한 취소만 남는지 확인했습니다. 동시 요청은 한 번 실행해 본 확인이며 부하 시험은 아닙니다. 프로젝트 화면에서 한 프로젝트만 바꾸는 저장에는 이 비교가 없습니다.</small>
+        </div>
+
+        <span class="step">02 화면 통합</span>
+        <h3>충돌 목록 밖에 있던 대시보드 편집 기능</h3>
+      </div>
+      <div class="case">
+        <figure>
+          <button class="capture dashboard" data-open="4" aria-haspopup="dialog" aria-label="프로젝트 대시보드 원본 확대">
+            <img src="images/flow-work-classic/05-project.png" width="3120" height="2300" alt="개요 탭에 대시보드 편집 버튼과 해당 프로젝트의 진행도, 업무 상태 분포가 보이는 화면">
+          </button>
+          <figcaption><span>프로젝트별로 배치하는 대시보드</span><button data-open="4" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#expand"/></svg>원본 확대</button></figcaption>
+        </figure>
+        <div class="story">
+          <p>팀의 최신 기능을 제 화면 브랜치와 합칠 때 23개 파일에서 충돌이 났습니다. 대시보드 편집기 코드는 두 브랜치에 똑같이 있어서 충돌 목록에 없었지만, 어느 화면에도 연결돼 있지 않았습니다. 새 개요 화면은 고정된 내용만 보여 줬습니다.</p>
+          <p>저는 현재 프로젝트의 자료만 보여 주면서 카드 배치 편집을 되살린다는 통합 기준을 정하고 계획을 검토했습니다. 충돌 조정과 편집기 분리는 AI 도구가 맡았습니다.</p>
+        </div>
+      </div>
+      <div class="story intro cases">
+        <table class="grid-table">
+          <thead><tr><th>검토한 방법</th><th>판단</th></tr></thead>
+          <tbody>
+            <tr><th>한쪽 파일을 통째로 선택</th><td>프로젝트별 화면과 팀의 최신 세션 기능 중 하나를 잃습니다.</td></tr>
+            <tr><th>예전 홈 대시보드를 그대로 연결</th><td>프로젝트 화면에서도 워크스페이스 전체의 집계가 보입니다.</td></tr>
+            <tr class="chosen"><th>편집기를 공통 모듈로 분리 (선택)</th><td>현재 개요의 카드와 조회 결과만 편집기에 넘기고, 배치는 계정·워크스페이스·프로젝트별 키로 브라우저에 저장합니다. 기기 간 동기화는 다음 작업으로 미뤘습니다.</td></tr>
+          </tbody>
+        </table>
+        <small class="caption">2026. 10. 15 · 로컬 브라우저 검사에서 주요 시나리오 11개와 복구 시나리오 3개가 통과했습니다. 프로젝트 A·B와 워크스페이스의 배치가 섞이지 않는지, 저장 공간이 부족해도 편집 중인 배치가 남는지, 저장값이 손상되면 기본 배치로 돌아가되 덮어쓰지 않는지 확인했습니다.</small>
+
+        <span class="step">03 회의 음성</span>
+        <h3>업로드 응답을 못 받아도 같은 녹음을 두 번 올리지 않도록</h3>
+        <p>저는 시연에 쓰던 음성 첨부 기능을 일반 회의에도 쓰도록 범위를 넓혔습니다. 업로드 응답을 받지 못해도 서버에는 이미 저장됐을 수 있어서, 다시 올리면 같은 녹음이 중복됩니다. 받아쓰기만 실패했는데 파일까지 다시 올리는 것도 낭비였습니다.</p>
+        <p>AI 도구가 구현한 방식은 파일 내용과 묶음 정보의 SHA-256으로 재시도 식별자를 만듭니다. 다시 시도할 때는 서버에 저장된 목록을 먼저 읽어 대조하고, 빠진 녹음만 올립니다.</p>
+        <table class="grid-table">
+          <thead><tr><th>실패 지점</th><th>다음 동작</th></tr></thead>
+          <tbody>
+            <tr><th>업로드 응답 유실</th><td>저장된 목록과 대조한 뒤 빠진 녹음만 업로드</td></tr>
+            <tr><th>일부만 저장됨</th><td>남은 녹음만 업로드</td></tr>
+            <tr><th>받아쓰기 처리 중</th><td>상태만 다시 확인</td></tr>
+            <tr><th>받아쓰기 실패</th><td>파일은 그대로 두고 받아쓰기만 다시 요청</td></tr>
+          </tbody>
+        </table>
+        <small class="caption">로컬 모의 서버에서 응답이 끊긴 뒤 이어서 등록해도 업로드 횟수가 늘지 않고, 받아쓰기 오류 뒤에는 받아쓰기 요청만 늘어나는 것을 확인했습니다. 두 탭에서 같은 녹음을 동시에 올리는 경우는 막지 못하고, 실제 음성 인식 품질은 확인하지 않았습니다.</small>
+      </div>
+      <div class="notes">
+        <details>
+          <summary>문서를 새 창으로 열었는데 본문에도 링크가 생긴 이유</summary>
+          <p>문서를 새 창 영역에 놓으면 창과 본문 편집기가 같은 드롭 이벤트를 처리했습니다. 저는 데스크톱 개편 범위에 이 오류를 포함했습니다. AI 도구가 코드를 비교해 새 창 영역이 캡처 단계에서 먼저 이벤트를 처리하고, 편집기가 놓은 위치를 찾지 못하면 기존 커서에 링크를 넣지 않도록 수정했습니다.</p>
+          <p class="record">2026년 11월 1일 당시 검증 기록에는 문서를 끌어 놓는 일곱 가지 경로가 남아 있습니다.</p>
+        </details>
+        <details>
+          <summary>프로젝트 참여자와 문서 열람 권한을 구분한 이유</summary>
+          <p>팀 배정을 바꿀 때마다 기존 문서의 공개 범위까지 바뀌면 곤란했습니다. 저는 멤버 화면에서 참여자와 초대 현황을 관리하되, 문서 열람 권한은 기존 정책을 유지하도록 범위를 정했습니다. 프로젝트별 접근 권한은 다음 작업으로 미뤘고, 이후 팀원이 비공개 프로젝트 기능을 추가했습니다.</p>
+        </details>
+        <details>
+          <summary>팀에 반영된 PR</summary>
+          <p>참여 관리와 화면 통합 #72 · #77　/　회의 음성 #99 · #108　/　데스크톱 개편 #157. 모두 제가 올렸고 팀의 preview 브랜치에 병합됐습니다. PR의 변경 줄 수는 AI 도구가 작성한 코드를 포함합니다.</p>
+        </details>
+      </div>
+    </section>
+    <section id="learned" class="tint" aria-labelledby="looking-back">
+      <div class="frame reflection">
+        <h2 id="looking-back">다음에는 팀에 처음 합류한<br>사람과 써 보고 싶습니다</h2>
+        <div class="story">
+          <p>집에서 각자 작업하고 통화로만 회의하다 보니 서로 어디까지 진행했는지 놓치기 쉬웠습니다. AI로 구현이 빨라질수록 중간에 화면을 보여주고 다음 동작을 함께 확인하는 시간이 중요하다는 걸 배웠습니다.</p>
+          <p>학교 팀 프로젝트만 경험한 저희에게는 규모가 큰 조직의 업무 방식이 낯설었습니다. 특히 처음 업무를 맡은 사람에게도 지금의 화면 구성이 편한지는 확인하지 못했습니다. 다음에는 실제 개발팀에서 새 팀원이 어떤 자료부터 찾고 어디서 막히는지 살펴본 뒤, 문서와 AI 대화의 배치를 다듬고 싶습니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="frame">
+    <div><strong>프로젝트 사용 기술</strong> React, TypeScript, NestJS, Supabase (PostgreSQL), Yjs</div>
+    <a href="index.html#flow">프로젝트 목록</a>
+    <a href="#session">처음으로<svg aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="gallery-title">
+    <div class="viewer">
+      <div class="viewer-head">
+        <strong id="gallery-title">Flow-Work <span>시연 데이터</span></strong>
+        <div>
+          <button id="zoom-toggle" aria-pressed="false">확대</button>
+          <button id="close-viewer" aria-label="화면 둘러보기 닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+      </div>
+      <div class="choices" role="group" aria-label="화면 선택"></div>
+      <div class="viewport"><img alt=""></div>
+      <div class="viewer-foot">
+        <button id="previous" aria-label="이전 화면"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        <p aria-live="polite"></p>
+        <button id="following" aria-label="다음 화면"><svg aria-hidden="true"><use href="#next"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,166 @@
+@font-face {
+  font-family: 'Portfolio KR';
+  font-weight: 45 920;
+  font-display: swap;
+  src: url('fonts/portfolio-kr-subset.woff2') format('woff2');
+}
+:root {
+  --ink: #161a20;
+  --slate: #46505c;
+  --muted: #606975;
+  --rule: #d9dee2;
+  --signal: #ff561b;
+  --mist: #f3f5f7;
+  font: 460 16px/1.65 'Pretendard Variable', 'Portfolio KR', 'Portfolio KR Full', Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  letter-spacing: -.026em;
+  word-break: keep-all;
+  color: var(--ink);
+  background: white;
+  scroll-padding-top: 63px;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure, dl, dd { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { cursor: pointer; padding: 0; border: none; background: none; font: inherit; letter-spacing: inherit; color: inherit }
+button, a, .award { display: inline-flex; align-items: center; justify-content: center; gap: 7px }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #315bc5; outline-offset: 4px }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+.symbols { position: absolute; width: 0; height: 0 }
+.frame { width: min(91%, 1090px); margin-inline: auto }
+.topbar { position: sticky; z-index: 3; top: 0; background: rgb(255 255 255 / 97%); border-bottom: 1px solid #e7eaee }
+.topbar .frame, .topbar nav, figcaption, .image-actions, footer, .viewer-head, .viewer-head div, .viewer-foot, .choices { display: flex; align-items: center }
+.topbar .frame, figcaption, footer, .viewer-head, .viewer-foot { justify-content: space-between }
+.topbar .frame { gap: 14px; min-height: 62px }
+.brand { font-size: 20px; font-weight: 795; gap: 10px; letter-spacing: -.04em }
+.brand small { font-size: 13px; font-weight: 540; letter-spacing: -.025em; color: var(--muted) }
+.brand::before { content: ""; width: 11px; height: 11px; background: var(--signal) }
+.topbar nav { gap: clamp(16px,2.7vw,34px); color: var(--slate); font-size: 15px; font-weight: 590 }
+.topbar nav a { height: 62px; border-block: 2px solid transparent; white-space: nowrap }
+.topbar nav [aria-current], .topbar nav a:hover { color: var(--ink); border-bottom-color: var(--signal) }
+.gallery-link { font-weight: 660; font-size: 14px }
+.gallery-link svg { width: 16px }
+.gallery-link:hover, figcaption button:hover, footer a:hover { color: #b83a09 }
+.hero { text-align: center; padding: clamp(32px,4.6vh,60px) 0 clamp(42px,5vw,70px) }
+.award { font-weight: 660; font-size: 15px; color: #a83508; line-height: 1.4; gap: 6px }
+.award svg { stroke-width: 2; width: 19px; height: 19px }
+h1, h2, h3 { font-weight: 790; letter-spacing: -.052em; line-height: 1.22; text-wrap: balance }
+h1 { font-size: clamp(32px,4.5vw,57px); margin: 11px 0 16px }
+.lead { color: var(--slate); margin-inline: auto; font-size: clamp(16px,1.62vw,20px); line-height: 1.58; letter-spacing: -.027em }
+.lead strong { color: var(--ink); font-weight: 680 }
+.feature { margin: clamp(24px,3.7vh,44px) auto 0; width: min(100%, 1030px, max(900px,110vh)) }
+.capture { display: block; cursor: zoom-in; width: 100%; position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px #1a24311f,0 8px 30px #1620310d }
+.capture img { display: block; width: 100%; height: auto }
+/* The crop shows the two original panels. Opening the viewer always shows the full capture. */
+.session-crop { aspect-ratio: 1116/614; box-shadow: 0 0 0 1px #1a243126, 0 18px 54px -13px #202a3b24, 0 3px 9px #202a3b08 }
+.session-crop img { position: absolute; width: 130.46595%; top: -24.7557%; left: -15.23297% }
+.trace { position: absolute; width: 100%; height: 100%; inset: 0; stroke: var(--signal); pointer-events: none }
+.ink { stroke-width: 7; opacity: .28; mix-blend-mode: multiply }
+.thread, .head { stroke-width: 2.4 }
+.trace[hidden] { display: none }
+figcaption { gap: 10px 17px; font-size: 14px; margin-top: 18px; text-align: left; color: var(--muted); flex-wrap: wrap }
+figcaption button { line-height: 1.5; color: var(--ink); font-weight: 630 }
+.image-actions { gap: 22px; white-space: nowrap }
+#mark-toggle i { background: #7a848d; width: 28px; height: 16px; border-radius: 9px; padding: 3px }
+#mark-toggle i::before { content: ""; display: block; width: 10px; height: 10px; background: white; border-radius: 50% }
+#mark-toggle[aria-checked=true] i { background: #e5480c }
+#mark-toggle[aria-checked=true] i::before { transform: translateX(12px) }
+.facts { width: min(100%,1030px); margin: 40px auto 0; padding-top: 24px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 24px; text-align: left }
+.facts dt { color: var(--muted); font-size: 14px; font-weight: 570 }
+.facts dd { font-size: clamp(15px,1.52vw,19px); font-weight: 665; margin-top: 3px; line-height: 1.5 }
+.tint { background: var(--mist) }
+.tint, .build { padding-block: clamp(62px,7vw,100px) }
+.pair, .case, .reflection { display: grid; gap: clamp(32px,6vw,80px); align-items: center }
+.pair { grid-template-columns: 1fr 1.04fr }
+h2 { font-size: clamp(30px,3.25vw,41px) }
+h3, .reflection h2 { font-size: clamp(28px,2.95vw,36px) }
+.story p { color: #404a56; line-height: 1.76; text-wrap: pretty; font-size: clamp(16px,1.52vw,18px); margin-top: 15px }
+.story :is(h2,h3) + p { margin-top: 21px }
+.relations-crop { aspect-ratio: 456/369 }
+.relations-crop img { width: 342.10526%; position: absolute; left: -66.66667%; top: -196.74797% }
+.notes { margin-top: 42px; border-block: 1px solid #cbd1d7 }
+details + details { border-top: 1px solid var(--rule) }
+summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding-block: 19px; font-size: clamp(16px,1.65vw,19px); font-weight: 685; letter-spacing: -.035em; gap: 24px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; flex: 0 0 16px; height: 16px; background: linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat }
+summary:hover::after, details[open] summary::after { color: #da420a }
+details[open] summary::after { background-size: 100% 2px,0 0 }
+details p { max-width: 48em; padding-bottom: 23px; font-size: 17px; line-height: 1.75; color: var(--slate) }
+details p.record { color: var(--muted); font-size: 15px; margin-top: -13px }
+.intro { max-width: 820px; margin: auto }
+.case { margin-top: clamp(49px,6vw,78px); grid-template-columns: 1.22fr 1fr; align-items: center; gap: clamp(32px,5vw,62px) }
+.dashboard { border-radius: 7px }
+.reflection { align-items: start; grid-template-columns: .85fr 1.35fr }
+.reflection p:first-child { margin-top: 0 }
+footer { padding-block: 30px; color: var(--muted); font-size: 15px; gap: 32px }
+footer strong, footer a { color: var(--ink); font-weight: 670 }
+footer strong { margin-right: 12px }
+footer a { white-space: nowrap }
+html:has(dialog[open]) { overflow: hidden }
+dialog { color: white; border: none; padding: 0; background: transparent; width: min(96vw,1650px); max-width: none; max-height: none }
+dialog::backdrop { background: rgb(14 17 21 / 96%) }
+.viewer { height: 96vh; display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; gap: 7px }
+.viewer-head { padding: 0 6px }
+.viewer-head span { font-size: 13px; color: #c9cfd5; margin-left: 8px; font-weight: 450 }
+.viewer-head div { gap: 10px }
+.viewer button { border-radius: 6px; height: 36px; min-width: 36px }
+.viewer button:hover { background: #ffffff22 }
+.viewer button:focus-visible { outline-color: #ff956d; outline-offset: 1px }
+#zoom-toggle { font-size: 14px; padding: 3px 13px; border: 1px solid #ffffff50 }
+.choices { margin: 0 auto 6px; gap: 4px; flex-wrap: wrap; justify-content: center }
+.choices button { color: #d7dce0; font-size: 15px; padding: 0 14px }
+.choices [aria-pressed=true] { background: white; color: #161a20; font-weight: 680 }
+.choices [aria-pressed=true]:hover { background: #f3f5f7 }
+.viewport { min-height: 0; display: flex; overflow: auto; overscroll-behavior: contain; position: relative }
+.viewport img { margin: auto; max-width: 100%; max-height: 100%; flex: none; object-fit: contain; cursor: zoom-in }
+.viewport.big img { width: max(150%,var(--width)); max-width: none; max-height: none; cursor: zoom-out }
+.viewer-foot { gap: 20px; margin: 5px auto 0; font-size: 15px; text-align: center }
+.viewer-foot svg, #close-viewer svg { width: 23px; height: 23px }
+#previous svg { transform: rotate(180deg) }
+@media (max-width: 930px) {
+  .brand small { display: none }
+  .pair, .case { grid-template-columns: 1fr 1fr; gap: 32px }
+  .topbar nav { font-size: 14px }
+  .facts dd { font-size: 15px }
+  .feature figcaption { font-size: 13px }
+  .image-actions { gap: 14px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  #mark-toggle i::before { transition: transform 160ms }
+  .trace:not([hidden]) .thread { stroke-dasharray: 460; animation: draw .65s ease-out }
+  .trace:not([hidden]) .head { animation: arrive .15s .48s both }
+  @keyframes draw { from { stroke-dashoffset: 460 } to { stroke-dashoffset: 0 } }
+  @keyframes arrive { from { opacity: 0 } to { opacity: 1 } }
+}
+
+/* Fallback for characters the subset above lacks (for example after a copy edit).
+   The browser requests this 2 MB file only when such a character is on the page.
+   Run fonts/build_subset.py to put the characters back into the subset. */
+@font-face {
+  font-family: 'Portfolio KR Full';
+  font-weight: 45 920;
+  font-display: swap;
+  src: url('fonts/PretendardVariable.woff2') format('woff2');
+  unicode-range: U+AC00-D7A3, U+2000-22FF, U+3000-303F;
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+/* Phones. Each page also needs <meta name="viewport">. */
+@media (max-width: 640px) {
+  /* The brand row scrolls away; only the section links stay pinned. */
+  .topbar { top: -52px }
+  .topbar .frame { flex-wrap: wrap; min-height: 0; gap: 0 14px }
+  .topbar .brand { height: 52px }
+  .topbar nav { order: 3; flex: 0 0 100%; gap: 20px; border-top: 1px solid #eef0f3; overflow-x: auto; scrollbar-width: none }
+  .topbar nav a { height: 44px; flex: none }
+  h1 { font-size: clamp(27px, 8vw, 32px) }
+  h2 { font-size: 26px }
+  h3, .reflection h2 { font-size: 23px }
+  .facts { flex-direction: column; gap: 14px; margin-top: 30px }
+  .pair, .case, .reflection { grid-template-columns: 1fr; gap: 28px }
+  .tint, .build { padding-block: 52px }
+  .notes { margin-top: 32px }
+  details p { font-size: 16px }
+  footer { flex-wrap: wrap; gap: 10px 22px }
+  footer > div { flex-basis: 100% }
+  .viewer { height: 96dvh }
+}
